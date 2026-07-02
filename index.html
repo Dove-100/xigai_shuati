@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>习近平新时代中国特色社会主义思想 · 刷题（多选严格匹配）</title>
+    <title>习近平新时代中国特色社会主义思想 · 刷题（按章分页）</title>
     <style>
         * {
             box-sizing: border-box;
@@ -21,7 +21,7 @@
         }
 
         .app {
-            max-width: 920px;
+            max-width: 960px;
             width: 100%;
             background: white;
             border-radius: 32px;
@@ -46,7 +46,7 @@
             flex-wrap: wrap;
             color: #3d5a78;
             font-size: 15px;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             padding-left: 6px;
         }
 
@@ -59,37 +59,86 @@
             color: #1a3c5e;
         }
 
+        /* 章节分页导航 */
+        .chapter-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 10px;
+            background: #f2f6fd;
+            padding: 12px 18px;
+            border-radius: 60px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+            .chapter-nav .nav-label {
+                font-size: 14px;
+                font-weight: 500;
+                color: #1f4973;
+                margin-right: 6px;
+            }
+
+            .chapter-nav button {
+                background: transparent;
+                border: none;
+                padding: 4px 14px;
+                border-radius: 40px;
+                font-size: 13px;
+                font-weight: 500;
+                color: #1f4973;
+                cursor: pointer;
+                transition: 0.2s;
+                white-space: nowrap;
+            }
+
+                .chapter-nav button:hover {
+                    background: #d6e4ff;
+                }
+
+                .chapter-nav button.active {
+                    background: #1a5bbf;
+                    color: white;
+                    box-shadow: 0 4px 10px rgba(26, 91, 191, 0.25);
+                }
+
+            .chapter-nav .chapter-count {
+                font-size: 13px;
+                color: #6f8aa8;
+                margin-left: auto;
+            }
+
         .filter-bar {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            background: #f2f6fd;
-            padding: 12px 18px;
-            border-radius: 60px;
-            margin-bottom: 28px;
-        }
-
-        .filter-bar button {
-            background: transparent;
-            border: none;
-            padding: 6px 20px;
+            background: #f8faff;
+            padding: 8px 16px;
             border-radius: 40px;
-            font-size: 14px;
-            font-weight: 500;
-            color: #1f4973;
-            cursor: pointer;
-            transition: 0.2s;
+            margin-bottom: 24px;
+            border: 1px solid #e6ecf5;
         }
 
-        .filter-bar button:hover {
-            background: #d6e4ff;
-        }
+            .filter-bar button {
+                background: transparent;
+                border: none;
+                padding: 4px 16px;
+                border-radius: 40px;
+                font-size: 13px;
+                font-weight: 500;
+                color: #1f4973;
+                cursor: pointer;
+                transition: 0.2s;
+            }
 
-        .filter-bar button.active {
-            background: #1a5bbf;
-            color: white;
-            box-shadow: 0 4px 10px rgba(26, 91, 191, 0.25);
-        }
+                .filter-bar button:hover {
+                    background: #d6e4ff;
+                }
+
+                .filter-bar button.active {
+                    background: #1a5bbf;
+                    color: white;
+                    box-shadow: 0 4px 8px rgba(26, 91, 191, 0.2);
+                }
 
         .question-card {
             background: white;
@@ -101,9 +150,9 @@
             transition: 0.15s;
         }
 
-        .question-card:hover {
-            border-color: #c8d8ed;
-        }
+            .question-card:hover {
+                border-color: #c8d8ed;
+            }
 
         .q-header {
             display: flex;
@@ -144,7 +193,6 @@
             font-weight: 450;
         }
 
-        /* 选项区域 */
         .options {
             display: flex;
             flex-direction: column;
@@ -167,66 +215,62 @@
             user-select: none;
         }
 
-        .option-item:hover:not(.disabled-opt):not(.selected-opt) {
-            background: #eef4ff;
-            border-color: #b8cce6;
-        }
+            .option-item:hover:not(.disabled-opt):not(.selected-opt) {
+                background: #eef4ff;
+                border-color: #b8cce6;
+            }
 
-        .option-item .opt-label {
-            font-weight: 600;
-            color: #1f4973;
-            min-width: 24px;
-        }
+            .option-item .opt-label {
+                font-weight: 600;
+                color: #1f4973;
+                min-width: 24px;
+            }
 
-        .option-item .opt-text {
-            flex: 1;
-        }
+            .option-item .opt-text {
+                flex: 1;
+            }
 
-        /* 选中状态 (待确认) */
-        .option-item.selected-opt {
-            background: #d4e2ff;
-            border-color: #1a5fc7;
-            box-shadow: 0 0 0 1px #1a5fc7;
-        }
+            .option-item.selected-opt {
+                background: #d4e2ff;
+                border-color: #1a5fc7;
+                box-shadow: 0 0 0 1px #1a5fc7;
+            }
 
-        .option-item.selected-opt .opt-label {
-            color: #0b2b4a;
-        }
+                .option-item.selected-opt .opt-label {
+                    color: #0b2b4a;
+                }
 
-        /* 正确 / 错误 (确认后) */
-        .option-item.correct {
-            background: #e2f3e4;
-            border-color: #1f8b4c;
-            box-shadow: 0 0 0 1px #1f8b4c;
-        }
+            .option-item.correct {
+                background: #e2f3e4;
+                border-color: #1f8b4c;
+                box-shadow: 0 0 0 1px #1f8b4c;
+            }
 
-        .option-item.correct .opt-label {
-            color: #0f6b34;
-        }
+                .option-item.correct .opt-label {
+                    color: #0f6b34;
+                }
 
-        .option-item.wrong {
-            background: #fde8e8;
-            border-color: #c42e2e;
-            box-shadow: 0 0 0 1px #c42e2e;
-        }
+            .option-item.wrong {
+                background: #fde8e8;
+                border-color: #c42e2e;
+                box-shadow: 0 0 0 1px #c42e2e;
+            }
 
-        .option-item.wrong .opt-label {
-            color: #a12222;
-        }
+                .option-item.wrong .opt-label {
+                    color: #a12222;
+                }
 
-        .option-item.disabled-opt {
-            cursor: default;
-            opacity: 0.85;
-        }
+            .option-item.disabled-opt {
+                cursor: default;
+                opacity: 0.85;
+            }
 
-        /* 确认后高亮正确答案 (用于错误时展示) */
-        .option-item.reveal-correct {
-            background: #e2f3e4;
-            border-color: #1f8b4c;
-            box-shadow: 0 0 0 1px #1f8b4c;
-        }
+            .option-item.reveal-correct {
+                background: #e2f3e4;
+                border-color: #1f8b4c;
+                box-shadow: 0 0 0 1px #1f8b4c;
+            }
 
-        /* 确认按钮 */
         .confirm-area {
             display: flex;
             align-items: center;
@@ -249,24 +293,23 @@
             box-shadow: 0 2px 8px rgba(26, 95, 199, 0.25);
         }
 
-        .confirm-btn:hover:not(:disabled) {
-            background: #0f4b9e;
-            transform: scale(1.02);
-        }
+            .confirm-btn:hover:not(:disabled) {
+                background: #0f4b9e;
+                transform: scale(1.02);
+            }
 
-        .confirm-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            box-shadow: none;
-            transform: none;
-        }
+            .confirm-btn:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+                box-shadow: none;
+                transform: none;
+            }
 
         .confirm-hint {
             font-size: 14px;
             color: #4a6f8f;
         }
 
-        /* 反馈信息：正确/错误 + 正确答案 */
         .feedback-area {
             margin-top: 8px;
             padding: 10px 16px;
@@ -280,31 +323,31 @@
             border-left: 4px solid #1a5fc7;
         }
 
-        .feedback-area .fb-result {
-            font-weight: 600;
-        }
+            .feedback-area .fb-result {
+                font-weight: 600;
+            }
 
-        .feedback-area .fb-result.correct-text {
-            color: #0f6b34;
-        }
+                .feedback-area .fb-result.correct-text {
+                    color: #0f6b34;
+                }
 
-        .feedback-area .fb-result.wrong-text {
-            color: #b12a2a;
-        }
+                .feedback-area .fb-result.wrong-text {
+                    color: #b12a2a;
+                }
 
-        .feedback-area .fb-answer {
-            color: #1f4973;
-            background: #e9eff6;
-            padding: 2px 16px;
-            border-radius: 40px;
-            font-weight: 500;
-            font-size: 14px;
-        }
+            .feedback-area .fb-answer {
+                color: #1f4973;
+                background: #e9eff6;
+                padding: 2px 16px;
+                border-radius: 40px;
+                font-weight: 500;
+                font-size: 14px;
+            }
 
-        .feedback-area .fb-answer strong {
-            font-weight: 600;
-            color: #0b2b4a;
-        }
+                .feedback-area .fb-answer strong {
+                    font-weight: 600;
+                    color: #0b2b4a;
+                }
 
         .hidden {
             display: none !important;
@@ -321,10 +364,10 @@
             white-space: pre-wrap;
         }
 
-        .essay-answer-box .label {
-            font-weight: 600;
-            color: #1a5bbf;
-        }
+            .essay-answer-box .label {
+                font-weight: 600;
+                color: #1a5bbf;
+            }
 
         .essay-toggle {
             background: none;
@@ -337,9 +380,15 @@
             margin-top: 4px;
         }
 
-        .essay-toggle:hover {
-            color: #0f4b9e;
-            text-decoration: underline;
+            .essay-toggle:hover {
+                color: #0f4b9e;
+                text-decoration: underline;
+            }
+
+        .multi-hint {
+            font-size: 13px;
+            color: #4a6f8f;
+            margin-top: 4px;
         }
 
         .footer-note {
@@ -351,21 +400,38 @@
             padding-top: 22px;
         }
 
+        .empty-chapter {
+            padding: 40px 0;
+            text-align: center;
+            color: #6f8aa8;
+            font-size: 16px;
+        }
+
         @media (max-width: 600px) {
             .app {
                 padding: 18px 14px;
             }
 
-            .filter-bar {
+            .chapter-nav {
                 border-radius: 30px;
-                padding: 10px 12px;
+                padding: 10px 14px;
                 gap: 4px;
             }
 
-            .filter-bar button {
-                font-size: 13px;
-                padding: 4px 14px;
+                .chapter-nav button {
+                    font-size: 12px;
+                    padding: 3px 10px;
+                }
+
+            .filter-bar {
+                padding: 6px 12px;
+                gap: 4px;
             }
+
+                .filter-bar button {
+                    font-size: 12px;
+                    padding: 3px 12px;
+                }
 
             .option-item {
                 padding: 8px 12px;
@@ -377,24 +443,25 @@
                 font-size: 13px;
             }
         }
-
-        /* 多选题选中计数提示 */
-        .multi-hint {
-            font-size: 13px;
-            color: #4a6f8f;
-            margin-top: 4px;
-        }
     </style>
 </head>
 
 <body>
     <div class="app">
-        <h1>📘 习近平新时代思想 · 刷题（多选严格匹配）</h1>
+        <h1>📘 习近平新时代思想 · 刷题（按章分页）</h1>
         <div class="subhead">
-            <span>📚 共 <span id="totalCount">0</span> 题 · 多选需完全匹配</span>
-            <span class="stats">✅ 全部选对才正确 · 否则错误</span>
+            <span>📚 共 <span id="totalCount">0</span> 题 · 每章独立分页</span>
+            <span class="stats">✅ 多选需完全匹配</span>
         </div>
 
+        <!-- 章节导航 -->
+        <div class="chapter-nav" id="chapterNav">
+            <span class="nav-label">📖 章节</span>
+            <!-- 由 JS 动态生成 -->
+            <span class="chapter-count" id="chapterCount"></span>
+        </div>
+
+        <!-- 题型筛选 (当前章节内) -->
         <div class="filter-bar" id="filterBar">
             <button class="active" data-type="all">📋 全部</button>
             <button data-type="单选">🔘 单选</button>
@@ -404,13 +471,12 @@
         </div>
 
         <div id="questionList"></div>
-        <div class="footer-note">💡 多选需选中所有正确选项，再点「确认选择」 · 完全匹配才正确</div>
+        <div class="footer-note">💡 点击选项（多选可多选）→ 确认 → 完全匹配才正确</div>
     </div>
 
     <script>
         // --------------------------------------------------------------
-        // 题库 (涵盖导论~第十七章 所有题型)
-        // 多选答案格式: 如 "ABCD" , "ABC" , "ABCDE"
+        // 题库 (涵盖导论~第十七章)
         // --------------------------------------------------------------
         const questionBank = [
             // ---- 导论 ----
@@ -454,9 +520,9 @@
             { type: '多选', chapter: '第一章', q: '中国特色社会主义理论体系包括（  ）', options: ['A. 毛泽东思想', 'B. 邓小平理论', 'C. 三个代表重要思想', 'D. 科学发展观', 'E. 习近平新时代中国特色社会主义思想'], answer: 'BCDE' },
             { type: '判断', chapter: '第一章', q: '中国特色社会主义理论体系，深刻回答了新民主主义革命和社会主义革命的重要问题。', options: ['正确', '错误'], answer: '错误' },
             { type: '判断', chapter: '第一章', q: '五位一体总体布局中经济建设是基础。', options: ['正确', '错误'], answer: '错误' },
-            { type: '判断', chapter: '“四个全面”战略布局：全面建设社会主义现代化国家居于引领地位。', options: ['正确', '错误'], answer: '正确' },
-            { type: '判断', chapter: '中国共产党为什么能，中国特色社会主义为什么好，归根到底是马克思主义行。', options: ['正确', '错误'], answer: '错误' },
-            { type: '判断', chapter: '我国社会主要矛盾变化，代表我国已经进入发达国家行列。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第一章', q: '四个全面”战略布局：全面建设社会主义现代化国家居于引领地位。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第一章', q: '中国共产党为什么能，中国特色社会主义为什么好，归根到底是马克思主义行。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第一章', q: '我国社会主要矛盾变化，代表我国已经进入发达国家行列。', options: ['正确', '错误'], answer: '错误' },
             { type: '简答', chapter: '第一章', q: '简述党在社会主义初级阶段的基本路线。', options: null, answer: '领导和团结全国各族人民，以经济建设为中心，坚持四项基本原则，坚持改革开放，自力更生，艰苦创业，为把我国建设成为富强民主文明和谐美丽的社会主义现代化强国而奋斗。' },
             { type: '简答', chapter: '第一章', q: '简述中国特色社会主义进入新时代的重大意义', options: null, answer: '意味着近代以来久经磨难的中华民族迎来了从站起来、富起来到强起来的伟大飞跃，迎来实现中华民族伟大复兴的光明前景；意味着科学社会主义在21世纪的中国焕发出强大生机活力，在世界高举中国特色社会主义伟大旗帜；意味着中国特色社会主义道路、理论、制度、文化不断发展，拓展发展中国家走向现代化的途径，给世界上那些既希望加快发展又希望保持自身独立的国家和民族提供全新选择，为解决人类问题贡献中国智慧和中国方案。' },
 
@@ -487,10 +553,10 @@
             { type: '多选', chapter: '第二章', q: '新时代成功拓展中国式现代化的原因（  ）', options: ['A.新思想提供根本遵循', 'B.构建清晰科学理论体系', 'C.完整战略规划部署', 'D.历史性成就提供制度、物质、精神支撑'], answer: 'ABCD' },
             { type: '多选', chapter: '第二章', q: '推进中国式现代化五大重大原则（  ）', options: ['A.坚持和加强党的全面领导', 'B.坚持中国特色社会主义道路', 'C.坚持以人民为中心发展思想', 'D.坚持深化改革开放', 'E.坚持发扬斗争精神'], answer: 'ABCDE' },
             { type: '判断', chapter: '第二章', q: '中国梦是中华民族伟大复兴的形象表达。', options: ['正确', '错误'], answer: '正确' },
-            { type: '判断', chapter: '2020年脱贫攻坚对全球减贫贡献率超80%。', options: ['正确', '错误'], answer: '错误' },
-            { type: '判断', chapter: '2035年我国将在创新型国家中遥遥领先。', options: ['正确', '错误'], answer: '错误' },
-            { type: '判断', chapter: '中国式现代化是中国共产党领导的社会主义现代化，管总、管根本。', options: ['正确', '错误'], answer: '正确' },
-            { type: '判断', chapter: '要把创新摆在国家发展全局突出位置，塑造发展新动能。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第二章', q: '2020年脱贫攻坚对全球减贫贡献率超80%。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第二章', q: '2035年我国将在创新型国家中遥遥领先。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第二章', q: '中国式现代化是中国共产党领导的社会主义现代化，管总、管根本。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第二章', q: '要把创新摆在国家发展全局突出位置，塑造发展新动能。', options: ['正确', '错误'], answer: '正确' },
             { type: '简答', chapter: '第二章', q: '简述中国式现代化的本质要求。', options: null, answer: '坚持中国共产党领导，坚持中国特色社会主义，实现高质量发展，发展全过程人民民主，丰富人民精神世界，实现全体人民共同富裕，促进人与自然和谐共生，推动构建人类命运共同体，创造人类文明新形态。' },
             { type: '简答', chapter: '第二章', q: '为什么说中国式现代化创造了人类文明新形态？', options: null, answer: '第一，中国式现代化打破“现代化=西方化”迷思，提供全新现代化模式；第二，中国式现代化超越西方现代化固有弊端，创新现代化理论与实践；第三，为广大发展中国家独立自主走向现代化提供全新选择，丰富人类现代化道路多样性。' },
 
@@ -535,10 +601,10 @@
             { type: '多选', chapter: '第四章', q: '扎实推进共同富裕原则（）', options: ['A.勤劳创新致富', 'B.坚持基本经济制度', 'C.循序渐进', 'D.高质量发展'], answer: 'ABCD' },
             { type: '多选', chapter: '第四章', q: '分配制度体系（）', options: ['A.按劳分配为主体', 'B.多种分配并存', 'C.初次再三次分配配套', 'D.单一按劳分配'], answer: 'ABC' },
             { type: '判断', chapter: '第四章', q: '人民是历史创造者，决定党和国家前途命运。', options: ['正确', '错误'], answer: '正确' },
-            { type: '判断', chapter: '组织路线是党的生命线根本工作路线。', options: ['正确', '错误'], answer: '错误' },
-            { type: '判断', chapter: '党根基、血脉、力量在人民。', options: ['正确', '错误'], answer: '正确' },
-            { type: '判断', chapter: '水能载舟亦能覆舟，民心决定事业成败。', options: ['正确', '错误'], answer: '正确' },
-            { type: '判断', chapter: '党性和人民性是统一一致的。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第四章', q: '组织路线是党的生命线根本工作路线。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第四章', q: '党根基、血脉、力量在人民。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第四章', q: '水能载舟亦能覆舟，民心决定事业成败。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第四章', q: '党性和人民性是统一一致的。', options: ['正确', '错误'], answer: '正确' },
             { type: '简答', chapter: '第四章', q: '为什么要坚持以人民为中心？', options: null, answer: '（1）人民是创造历史的根本动力；（2）江山就是人民、人民就是江山；（3）党依靠人民创造历史伟业；（4）人民是党的工作最高裁决者和最终评判者。' },
             { type: '简答', chapter: '第四章', q: '如何理解人民对美好生活的向往是党的奋斗目标？', options: null, answer: '（1）坚持人民至上，始终把人民放在最高位置；（2）为人民谋幸福是党的初心使命；（3）顺应我国社会主要矛盾转化，回应群众新需求。' },
 
@@ -569,9 +635,9 @@
             { type: '多选', chapter: '第五章', q: '改革正确方向要求（）', options: ['A.坚持党的领导', 'B.完善社会主义制度', 'C.以人民为中心', 'D.解放思想生产力活力'], answer: 'ABCD' },
             { type: '判断', chapter: '第五章', q: '发展是一切问题出发点落脚点。', options: ['正确', '错误'], answer: '错误' },
             { type: '判断', chapter: '第五章', q: '全面深化改革总目标：完善发展中国特色社会主义制度，推进国家治理体系治理能力现代化。', options: ['正确', '错误'], answer: '正确' },
-            { type: '判断', chapter: '十八届三中全会顶层设计部署全面深化改革。', options: ['正确', '错误'], answer: '正确' },
-            { type: '判断', chapter: '全面深化改革坚持以人民为中心价值取向。', options: ['正确', '错误'], answer: '正确' },
-            { type: '判断', chapter: '改革必须按部就班，不能大胆探索。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第五章', q: '十八届三中全会顶层设计部署全面深化改革。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第五章', q: '全面深化改革坚持以人民为中心价值取向。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第五章', q: '改革必须按部就班，不能大胆探索。', options: ['正确', '错误'], answer: '错误' },
             { type: '简答', chapter: '第五章', q: '全面深化改革开放如何坚持正确方法论？', options: null, answer: '1.增强改革系统性、整体性、协同性；2.顶层设计与摸着石头过河相结合；3.统筹改革、发展、稳定；4.胆子要大、步子要稳；5.重大改革于法有据。' },
             { type: '简答', chapter: '第五章', q: '为什么说改革开放永无止境？', options: null, answer: '1.社会基本矛盾运动客观规律决定；2.世界社会主义实践经验总结；3.党和事业持续发展必然要求；4.坚持历史唯物主义科学态度。' },
 
@@ -691,8 +757,8 @@
             { type: '判断', chapter: '第九章', q: '公权力行使必须有明确法律依据。', options: ['正确', '错误'], answer: '正确' },
             { type: '判断', chapter: '第九章', q: '全面依法治国实质是以法治替代人治。', options: ['正确', '错误'], answer: '正确' },
             { type: '判断', chapter: '第九章', q: '全面依法治国总目标是建设社会主义法制国家。', options: ['正确', '错误'], answer: '错误' },
-            { type: '判断', chapter: '全面依法治国战略举措不含培育法治思维。', options: ['正确', '错误'], answer: '错误' },
-            { type: '判断', chapter: '全面依法治国核心是保证政府绝对权力。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第九章', q: '全面依法治国战略举措不含培育法治思维。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第九章', q: '全面依法治国核心是保证政府绝对权力。', options: ['正确', '错误'], answer: '错误' },
             { type: '简答', chapter: '第九章', q: '为什么要全面推进依法治国？', options: null, answer: '①是实现国家治理体系和治理能力现代化的必然要求；②是维护社会公平正义、保障人民权益的基本方式；③有利于构建完备社会主义法治体系，树立法律权威；④为社会主义市场经济健康发展提供法治环境；⑤是党中央治国理政的基本方略，是新时代鲜明优势。' },
             { type: '简答', chapter: '第九章', q: '全面推进依法治国的理由包括哪些方面？', options: null, answer: '①法治化保障党的领导，稳固长期执政根基；②维护国家法治统一与法律尊严；③推进国家治理现代化；④全方位保障人民合法权益；⑤夯实维护社会公平正义的制度基石。' },
 
@@ -961,62 +1027,111 @@
         ];
 
         // --------------------------------------------------------------
-        // 渲染 & 交互逻辑 (多选严格匹配)
+        // 状态
         // --------------------------------------------------------------
+        let currentChapter = '导论';
         let currentFilter = 'all';
 
-        // 标准化答案字符串 (去除空格, 转大写)
+        // 获取所有章节 (按出现顺序)
+        function getChapters() {
+            const chapters = [];
+            const seen = new Set();
+            questionBank.forEach(item => {
+                if (!seen.has(item.chapter)) {
+                    seen.add(item.chapter);
+                    chapters.push(item.chapter);
+                }
+            });
+            return chapters;
+        }
+
+        // 获取某章节的题目
+        function getQuestionsByChapter(chapter) {
+            return questionBank.filter(item => item.chapter === chapter);
+        }
+
+        // 工具函数
         function normalizeAnswer(ans) {
             if (!ans) return '';
             return ans.trim().toUpperCase().replace(/\s+/g, '');
         }
 
-        // 获取选项字母 (A, B, C, D, E)
         function getOptionLetter(optText) {
             return optText.charAt(0).toUpperCase();
         }
 
-        // 判断某个选项是否在答案中 (用于高亮)
         function isOptionInAnswer(optText, answer) {
             const letter = getOptionLetter(optText);
             const norm = normalizeAnswer(answer);
             return norm.includes(letter);
         }
 
-        // ---- 核心: 多选完全匹配 ----
         function isMultiChoiceCorrect(selectedLetters, answer) {
             const normAnswer = normalizeAnswer(answer);
             if (!normAnswer) return false;
-            // 排序后比较字符串
             const sortedSelected = selectedLetters.slice().sort().join('');
             const sortedAnswer = normAnswer.split('').sort().join('');
             return sortedSelected === sortedAnswer;
         }
 
-        function renderQuestions(filter) {
-            const container = document.getElementById('questionList');
-            const filtered = filter === 'all' ? questionBank : questionBank.filter(item => item.type === filter);
+        // --------------------------------------------------------------
+        // 渲染
+        // --------------------------------------------------------------
+        function renderChapterNav() {
+            const nav = document.getElementById('chapterNav');
+            const chapters = getChapters();
+            let html = `<span class="nav-label">📖 章节</span>`;
+            chapters.forEach(ch => {
+                const active = ch === currentChapter ? 'active' : '';
+                html += `<button class="${active}" data-chapter="${ch}">${ch}</button>`;
+            });
+            const total = questionBank.length;
+            html += `<span class="chapter-count">共 ${chapters.length} 章 · ${total} 题</span>`;
+            nav.innerHTML = html;
 
-            if (filtered.length === 0) {
-                container.innerHTML = `<div style="padding:40px 0; text-align:center; color:#6f8aa8;">暂无该题型题目</div>`;
+            // 绑定章节切换
+            nav.querySelectorAll('button[data-chapter]').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const ch = this.dataset.chapter;
+                    if (ch === currentChapter) return;
+                    currentChapter = ch;
+                    // 重置筛选为全部
+                    currentFilter = 'all';
+                    document.querySelectorAll('#filterBar button').forEach(b => b.classList.remove('active'));
+                    document.querySelector('#filterBar button[data-type="all"]')?.classList.add('active');
+                    renderChapterNav();
+                    renderQuestions(currentChapter, currentFilter);
+                });
+            });
+        }
+
+        function renderQuestions(chapter, filter) {
+            const container = document.getElementById('questionList');
+            let questions = getQuestionsByChapter(chapter);
+            if (filter !== 'all') {
+                questions = questions.filter(item => item.type === filter);
+            }
+
+            if (questions.length === 0) {
+                container.innerHTML = `<div class="empty-chapter">📭 当前章节暂无「${filter === 'all' ? '题目' : filter}」题型</div>`;
                 document.getElementById('totalCount').textContent = questionBank.length;
                 return;
             }
 
             let html = '';
-            filtered.forEach((item, idx) => {
+            questions.forEach((item, idx) => {
                 const isEssay = item.type === '简答';
                 const isJudgment = item.type === '判断';
                 const isMulti = item.type === '多选';
                 const options = isJudgment ? ['正确', '错误'] : (item.options || []);
                 const answer = item.answer || '';
 
-                html += `<div class="question-card" data-index="${idx}">`;
+                html += `<div class="question-card" data-index="${idx}" data-chapter="${chapter}">`;
                 html += `<div class="q-header">
-                        <span class="q-number">${idx + 1}.</span>
-                        <span class="q-type">${item.type}</span>
-                        <span class="q-chapter">${item.chapter || ''}</span>
-                    </div>`;
+                                <span class="q-number">${idx + 1}.</span>
+                                <span class="q-type">${item.type}</span>
+                                <span class="q-chapter">${item.chapter}</span>
+                            </div>`;
                 html += `<div class="q-text">${item.q}</div>`;
 
                 if (!isEssay) {
@@ -1024,34 +1139,30 @@
                     options.forEach((opt) => {
                         const label = opt.charAt(0) + '.';
                         html += `<div class="option-item" data-opt-label="${label}" data-opt-text="${opt}" data-opt-value="${opt}">
-                                <span class="opt-label">${label}</span>
-                                <span class="opt-text">${opt.substring(1).trim() || opt}</span>
-                            </div>`;
+                                        <span class="opt-label">${label}</span>
+                                        <span class="opt-text">${opt.substring(1).trim() || opt}</span>
+                                    </div>`;
                     });
                     html += `</div>`;
 
-                    // 多选提示
                     if (isMulti) {
-                        html += `<div class="multi-hint" id="multiHint-${idx}">已选 0 项</div>`;
+                        html += `<div class="multi-hint" id="multiHint-${chapter}-${idx}">已选 0 项</div>`;
                     }
 
-                    // 确认区域
                     html += `<div class="confirm-area">
-                            <button class="confirm-btn" data-idx="${idx}">✅ 确认选择</button>
-                            <span class="confirm-hint">${isMulti ? '请选择所有正确选项' : '请选择一个选项'}</span>
-                        </div>`;
+                                    <button class="confirm-btn" data-chapter="${chapter}" data-idx="${idx}">✅ 确认选择</button>
+                                    <span class="confirm-hint">${isMulti ? '请选择所有正确选项' : '请选择一个选项'}</span>
+                                </div>`;
 
-                    // 反馈区域
-                    html += `<div class="feedback-area hidden" id="fb-${idx}">
-                            <span class="fb-result"></span>
-                            <span class="fb-answer">✅ 正确答案：<strong>${answer}</strong></span>
-                        </div>`;
+                    html += `<div class="feedback-area hidden" id="fb-${chapter}-${idx}">
+                                    <span class="fb-result"></span>
+                                    <span class="fb-answer">✅ 正确答案：<strong>${answer}</strong></span>
+                                </div>`;
                 } else {
-                    // 简答
-                    html += `<button class="essay-toggle" onclick="toggleEssay('${idx}')">📖 查看参考答案</button>`;
-                    html += `<div class="essay-answer-box hidden" id="essay-${idx}">
-                            <span class="label">📝 参考答案：</span><br>${answer}
-                        </div>`;
+                    html += `<button class="essay-toggle" onclick="toggleEssay('${chapter}', '${idx}')">📖 查看参考答案</button>`;
+                    html += `<div class="essay-answer-box hidden" id="essay-${chapter}-${idx}">
+                                    <span class="label">📝 参考答案：</span><br>${answer}
+                                </div>`;
                 }
 
                 html += `</div>`;
@@ -1060,42 +1171,36 @@
             container.innerHTML = html;
             document.getElementById('totalCount').textContent = questionBank.length;
 
-            // ---- 绑定事件 ----
+            // ---- 绑定选项点击 ----
             container.querySelectorAll('.option-item').forEach(el => {
                 el.addEventListener('click', function (e) {
                     const card = this.closest('.question-card');
+                    const chapter = card.dataset.chapter;
                     const idx = card.dataset.index;
                     const optionsWrapper = card.querySelector('.options');
                     const type = optionsWrapper.dataset.questionType || '';
 
-                    // 如果已经确认 (disabled) 则忽略
                     if (this.classList.contains('disabled-opt')) return;
 
                     if (type === '多选') {
-                        // 多选: 切换选中状态
                         this.classList.toggle('selected-opt');
-                        // 更新多选计数
                         const selected = optionsWrapper.querySelectorAll('.option-item.selected-opt');
                         const hint = card.querySelector('.multi-hint');
                         if (hint) {
                             const letters = Array.from(selected).map(opt => getOptionLetter(opt.dataset.optText || opt.dataset.optValue));
                             hint.textContent = `已选 ${selected.length} 项: ${letters.join(', ')}`;
                         }
-                        // 更新确认按钮提示
                         const confirmHint = card.querySelector('.confirm-hint');
                         if (confirmHint) {
                             const count = optionsWrapper.querySelectorAll('.option-item.selected-opt').length;
                             confirmHint.textContent = count > 0 ? `已选 ${count} 项，点击确认` : '请选择所有正确选项';
                         }
-                        // 启用确认按钮
                         const confirmBtn = card.querySelector('.confirm-btn');
                         if (confirmBtn) confirmBtn.disabled = false;
                     } else {
-                        // 单选 / 判断: 互斥
                         const siblings = this.closest('.options').querySelectorAll('.option-item');
                         siblings.forEach(s => s.classList.remove('selected-opt'));
                         this.classList.add('selected-opt');
-
                         const hint = card.querySelector('.confirm-hint');
                         if (hint) hint.textContent = `已选: ${this.dataset.optText || this.dataset.optValue}`;
                         const confirmBtn = card.querySelector('.confirm-btn');
@@ -1104,10 +1209,11 @@
                 });
             });
 
-            // ---- 确认按钮 ----
+            // ---- 绑定确认按钮 ----
             container.querySelectorAll('.confirm-btn').forEach(btn => {
                 btn.addEventListener('click', function (e) {
                     const card = this.closest('.question-card');
+                    const chapter = card.dataset.chapter;
                     const idx = card.dataset.index;
                     const optionsWrapper = card.querySelector('.options');
                     if (!optionsWrapper) return;
@@ -1115,7 +1221,6 @@
                     const type = optionsWrapper.dataset.questionType || '';
                     const answer = optionsWrapper.dataset.questionAnswer || '';
 
-                    // 获取选中的选项
                     const selected = optionsWrapper.querySelectorAll('.option-item.selected-opt');
                     if (selected.length === 0) {
                         const hint = card.querySelector('.confirm-hint');
@@ -1123,53 +1228,40 @@
                         return;
                     }
 
-                    // 如果已经判断过，不再重复
                     if (this.disabled) return;
 
                     let isCorrect = false;
                     let selectedLetters = [];
 
                     if (type === '多选') {
-                        // 多选: 完全匹配
                         selected.forEach(opt => {
                             const letter = getOptionLetter(opt.dataset.optText || opt.dataset.optValue);
                             selectedLetters.push(letter);
                         });
                         isCorrect = isMultiChoiceCorrect(selectedLetters, answer);
                     } else {
-                        // 单选 / 判断: 单选项匹配
                         const optText = selected[0].dataset.optText || selected[0].dataset.optValue || '';
-                        const letter = getOptionLetter(optText);
-                        const normAnswer = normalizeAnswer(answer);
-                        // 对于判断 "正确"/"错误" 直接比较
                         if (optText === '正确' || optText === '错误') {
                             isCorrect = optText === answer;
                         } else {
+                            const letter = getOptionLetter(optText);
+                            const normAnswer = normalizeAnswer(answer);
                             isCorrect = normAnswer.includes(letter);
                         }
                     }
 
-                    // 禁用所有选项
                     const allOpts = optionsWrapper.querySelectorAll('.option-item');
                     allOpts.forEach(o => o.classList.add('disabled-opt'));
-
-                    // 移除选中高亮 (保留后续样式)
                     allOpts.forEach(o => o.classList.remove('selected-opt'));
 
-                    // 标记正确/错误
                     if (isCorrect) {
-                        // 所有选中的标记为正确
                         selected.forEach(o => o.classList.add('correct'));
                     } else {
-                        // 选中的标记为错误
                         selected.forEach(o => o.classList.add('wrong'));
-                        // 同时高亮所有正确答案 (reveal-correct)
                         allOpts.forEach(o => {
                             const txt = o.dataset.optText || o.dataset.optValue || '';
                             if (type === '多选') {
-                                if (isOptionInAnswer(txt, answer)) {
-                                    o.classList.add('reveal-correct');
-                                }
+                                if (isOptionInAnswer(txt, answer)) o.classList.add('reveal-correct');
                             } else {
                                 if (txt === '正确' || txt === '错误') {
                                     if (txt === answer) o.classList.add('reveal-correct');
@@ -1180,7 +1272,6 @@
                         });
                     }
 
-                    // 显示反馈
                     const fb = card.querySelector('.feedback-area');
                     if (fb) {
                         fb.classList.remove('hidden');
@@ -1194,33 +1285,27 @@
                         }
                     }
 
-                    // 禁用确认按钮
                     this.disabled = true;
                     const hint = card.querySelector('.confirm-hint');
                     if (hint) hint.textContent = isCorrect ? '✅ 完全正确！' : '❌ 错误，查看正确答案';
 
-                    // 更新多选提示
                     const multiHint = card.querySelector('.multi-hint');
                     if (multiHint) {
-                        if (isCorrect) {
-                            multiHint.textContent = '✅ 全部选对！';
-                        } else {
-                            multiHint.textContent = '❌ 答案不完全匹配';
-                        }
+                        multiHint.textContent = isCorrect ? '✅ 全部选对！' : '❌ 答案不完全匹配';
                     }
                 });
             });
         }
 
         // 简答展开/收起
-        window.toggleEssay = function (idx) {
-            const el = document.getElementById(`essay-${idx}`);
+        window.toggleEssay = function (chapter, idx) {
+            const el = document.getElementById(`essay-${chapter}-${idx}`);
             if (el) {
                 el.classList.toggle('hidden');
             }
         };
 
-        // 筛选
+        // 筛选事件
         document.getElementById('filterBar').addEventListener('click', function (e) {
             const btn = e.target.closest('button');
             if (!btn) return;
@@ -1230,11 +1315,12 @@
             document.querySelectorAll('#filterBar button').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             currentFilter = type;
-            renderQuestions(currentFilter);
+            renderQuestions(currentChapter, currentFilter);
         });
 
-        // 初始渲染
-        renderQuestions('all');
+        // 初始化
+        renderChapterNav();
+        renderQuestions(currentChapter, currentFilter);
     </script>
 </body>
 
