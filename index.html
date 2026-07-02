@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>习近平新时代中国特色社会主义思想 · 刷题（多选严格匹配）</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: #f0f4fa;
+            padding: 24px 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .app {
+            max-width: 920px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            padding: 28px 30px 36px;
+            box-shadow: 0 16px 40px -8px rgba(0, 20, 40, 0.2);
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #0b2b4a;
+            border-left: 6px solid #1a5fc7;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            letter-spacing: -0.2px;
+        }
+
+        .subhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            color: #3d5a78;
+            font-size: 15px;
+            margin-bottom: 24px;
+            padding-left: 6px;
+        }
+
+        .stats {
+            background: #e9eff6;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a3c5e;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: #f2f6fd;
+            padding: 12px 18px;
+            border-radius: 60px;
+            margin-bottom: 28px;
+        }
+
+        .filter-bar button {
+            background: transparent;
+            border: none;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1f4973;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-bar button:hover {
+            background: #d6e4ff;
+        }
+
+        .filter-bar button.active {
+            background: #1a5bbf;
+            color: white;
+            box-shadow: 0 4px 10px rgba(26, 91, 191, 0.25);
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 24px 18px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e6ecf5;
+            transition: 0.15s;
+        }
+
+        .question-card:hover {
+            border-color: #c8d8ed;
+        }
+
+        .q-header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            align-items: baseline;
+            margin-bottom: 12px;
+        }
+
+        .q-number {
+            font-weight: 600;
+            color: #1a5fc7;
+            min-width: 30px;
+            font-size: 15px;
+        }
+
+        .q-type {
+            font-size: 12px;
+            background: #e2eaf5;
+            padding: 2px 14px;
+            border-radius: 40px;
+            color: #1f4973;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .q-chapter {
+            font-size: 13px;
+            color: #6f8aa8;
+            margin-left: 4px;
+        }
+
+        .q-text {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #0a1f33;
+            margin-bottom: 16px;
+            font-weight: 450;
+        }
+
+        /* 选项区域 */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            background: #f8faff;
+            border-radius: 14px;
+            border: 1.5px solid #e2eaf5;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 15px;
+            color: #1d3a57;
+            user-select: none;
+        }
+
+        .option-item:hover:not(.disabled-opt):not(.selected-opt) {
+            background: #eef4ff;
+            border-color: #b8cce6;
+        }
+
+        .option-item .opt-label {
+            font-weight: 600;
+            color: #1f4973;
+            min-width: 24px;
+        }
+
+        .option-item .opt-text {
+            flex: 1;
+        }
+
+        /* 选中状态 (待确认) */
+        .option-item.selected-opt {
+            background: #d4e2ff;
+            border-color: #1a5fc7;
+            box-shadow: 0 0 0 1px #1a5fc7;
+        }
+
+        .option-item.selected-opt .opt-label {
+            color: #0b2b4a;
+        }
+
+        /* 正确 / 错误 (确认后) */
+        .option-item.correct {
+            background: #e2f3e4;
+            border-color: #1f8b4c;
+            box-shadow: 0 0 0 1px #1f8b4c;
+        }
+
+        .option-item.correct .opt-label {
+            color: #0f6b34;
+        }
+
+        .option-item.wrong {
+            background: #fde8e8;
+            border-color: #c42e2e;
+            box-shadow: 0 0 0 1px #c42e2e;
+        }
+
+        .option-item.wrong .opt-label {
+            color: #a12222;
+        }
+
+        .option-item.disabled-opt {
+            cursor: default;
+            opacity: 0.85;
+        }
+
+        /* 确认后高亮正确答案 (用于错误时展示) */
+        .option-item.reveal-correct {
+            background: #e2f3e4;
+            border-color: #1f8b4c;
+            box-shadow: 0 0 0 1px #1f8b4c;
+        }
+
+        /* 确认按钮 */
+        .confirm-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 4px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .confirm-btn {
+            background: #1a5fc7;
+            color: white;
+            border: none;
+            padding: 8px 28px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 8px rgba(26, 95, 199, 0.25);
+        }
+
+        .confirm-btn:hover:not(:disabled) {
+            background: #0f4b9e;
+            transform: scale(1.02);
+        }
+
+        .confirm-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .confirm-hint {
+            font-size: 14px;
+            color: #4a6f8f;
+        }
+
+        /* 反馈信息：正确/错误 + 正确答案 */
+        .feedback-area {
+            margin-top: 8px;
+            padding: 10px 16px;
+            border-radius: 14px;
+            font-size: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 8px 18px;
+            background: #f6f9ff;
+            border-left: 4px solid #1a5fc7;
+        }
+
+        .feedback-area .fb-result {
+            font-weight: 600;
+        }
+
+        .feedback-area .fb-result.correct-text {
+            color: #0f6b34;
+        }
+
+        .feedback-area .fb-result.wrong-text {
+            color: #b12a2a;
+        }
+
+        .feedback-area .fb-answer {
+            color: #1f4973;
+            background: #e9eff6;
+            padding: 2px 16px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .feedback-area .fb-answer strong {
+            font-weight: 600;
+            color: #0b2b4a;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .essay-answer-box {
+            margin-top: 12px;
+            padding: 14px 18px;
+            background: #f6f9ff;
+            border-radius: 14px;
+            border-left: 4px solid #1a5fc7;
+            font-size: 15px;
+            color: #0b2b4a;
+            white-space: pre-wrap;
+        }
+
+        .essay-answer-box .label {
+            font-weight: 600;
+            color: #1a5bbf;
+        }
+
+        .essay-toggle {
+            background: none;
+            border: none;
+            color: #1a5fc7;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 6px 0 2px;
+            margin-top: 4px;
+        }
+
+        .essay-toggle:hover {
+            color: #0f4b9e;
+            text-decoration: underline;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #6f8aa8;
+            font-size: 14px;
+            margin-top: 30px;
+            border-top: 1px solid #e4ebf5;
+            padding-top: 22px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 18px 14px;
+            }
+
+            .filter-bar {
+                border-radius: 30px;
+                padding: 10px 12px;
+                gap: 4px;
+            }
+
+            .filter-bar button {
+                font-size: 13px;
+                padding: 4px 14px;
+            }
+
+            .option-item {
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+
+            .confirm-btn {
+                padding: 6px 20px;
+                font-size: 13px;
+            }
+        }
+
+        /* 多选题选中计数提示 */
+        .multi-hint {
+            font-size: 13px;
+            color: #4a6f8f;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <h1>📘 习近平新时代思想 · 刷题（多选严格匹配）</h1>
+        <div class="subhead">
+            <span>📚 共 <span id="totalCount">0</span> 题 · 多选需完全匹配</span>
+            <span class="stats">✅ 全部选对才正确 · 否则错误</span>
+        </div>
+
+        <div class="filter-bar" id="filterBar">
+            <button class="active" data-type="all">📋 全部</button>
+            <button data-type="单选">🔘 单选</button>
+            <button data-type="多选">☑️ 多选</button>
+            <button data-type="判断">⚖️ 判断</button>
+            <button data-type="简答">📝 简答</button>
+        </div>
+
+        <div id="questionList"></div>
+        <div class="footer-note">💡 多选需选中所有正确选项，再点「确认选择」 · 完全匹配才正确</div>
+    </div>
+
+    <script>
+        // --------------------------------------------------------------
+        // 题库 (涵盖导论~第十七章 所有题型)
+        // 多选答案格式: 如 "ABCD" , "ABC" , "ABCDE"
+        // --------------------------------------------------------------
+        const questionBank = [
+            // ---- 导论 ----
+            { type: '单选', chapter: '导论', q: '当代中国马克思主义、二十一世纪的马克思主义是指（  ）', options: ['A.毛泽东思想', 'B.邓小平理论', 'C.科学发展观', 'D.习近平新时代中国特色社会主义思想'], answer: 'D' },
+            { type: '单选', chapter: '导论', q: '习近平新时代中国特色社会主义思想的主要内容是（  ）', options: ['A."十个明确"、"十四个坚持" 和"十三个方面成就"', 'B."八个明确"和"十四个坚持"和"十三个方面成就"', 'C."五位一体"的总体布局', 'D."四个全面"的战略布局'], answer: 'A' },
+            { type: '单选', chapter: '导论', q: '二十大指出，习近平新时代中国特色社会主义思想的世界观和方法论是（  ）', options: ['A.十一个必须坚持', 'B.六个必须坚持', 'C.五个必须坚持', 'D.十个必须坚持'], answer: 'B' },
+            { type: '单选', chapter: '导论', q: '要用马克思主义观察时代、把握时代、引领时代，发展当代马克思主义必须坚持“两个结合”，这两个结合是指（  ）', options: ['A.同中国具体实际相结合、同中华优秀传统文化相结合', 'B.同中国生产力发展水平相结合、同儒家文化相结合', 'C.同中国国情相结合、同中国传统文化相结合', 'D.同中国改革开放实际相结合、同中国现代化建设实际相结合'], answer: 'A' },
+            { type: '单选', chapter: '导论', q: '习近平新时代中国特色社会主义思想形成的时间是（  ）', options: ['A.十八大之后', 'B.十九大之后', 'C.二十大之后', 'D.十九届六中全会之后'], answer: 'A' },
+            { type: '单选', chapter: '导论', q: '中国特色社会主义的本质特征是（  ）', options: ['A.解放生产力，发展生产力', 'B.实现社会主义市场经济', 'C.中国共产党的领导', 'D.实现中华民族伟大复兴'], answer: 'C' },
+            { type: '单选', chapter: '导论', q: '中国特色社会主义制度的最大优势是（  ）', options: ['A.实现社会主义公有制', 'B.实现社会主义市场经济', 'C.中国共产党的领导', 'D.实现按劳分配'], answer: 'C' },
+            { type: '单选', chapter: '导论', q: '习近平新时代中国特色社会主义思想的主体内容是（  ）', options: ['A.八个明确', 'B.十个明确', 'C.十三个方面成就', 'D.十四个坚持'], answer: 'B' },
+            { type: '单选', chapter: '导论', q: '习近平新时代中国特色社会主义思想的根本价值立场是（  ）', options: ['A.坚持人民至上', 'B.坚持自信自立', 'C.坚持守正创新', 'D.坚持系统观念'], answer: 'A' },
+            { type: '单选', chapter: '导论', q: '习近平新时代中国特色社会主义思想被写入党章是在（  ）', options: ['A.十八大', 'B.十九大', 'C.十九届六中全会', 'D.二十大'], answer: 'B' },
+            { type: '单选', chapter: '导论', q: '2018年十三届全国人大一次会议，习近平新时代中国特色社会主义思想被写入（  ）', options: ['A.党章', 'B.十九大报告', 'C.宪法', 'D.《中共中央关于党的百年奋斗重大成就和历史决议》'], answer: 'C' },
+            { type: '多选', chapter: '导论', q: '习近平新时代中国特色社会主义思想形成的时代背景有（  ）', options: ['A.世界百年未有之大变局', 'B.中华民族伟大复兴进入关键时期', 'C.科学社会主义在中国焕发蓬勃生机', 'D.中国共产党自我革命开辟新的境界'], answer: 'ABCD' },
+            { type: '多选', chapter: '导论', q: '习近平新时代中国特色社会主义思想回答了三大时代课题（  ）', options: ['A.新时代坚持和发展什么样的中国特色社会主义、怎样坚持和发展中国特色社会主义', 'B.建设什么样的社会主义现代化强国、怎样建设社会主义现代化强国', 'C.建设什么样的长期执政的马克思主义政党、怎样建设长期执政的马克思主义政党', 'D.什么是社会主义，怎样建设社会主义'], answer: 'ABC' },
+            { type: '多选', chapter: '导论', q: '习近平新时代中国特色社会主义思想的科学体系包括(  )', options: ['A. 六个必须坚持', 'B.十个明确', 'C.十三个方面成就', 'D.十四个坚持'], answer: 'ABCD' },
+            { type: '多选', chapter: '导论', q: '习近平新时代中国特色社会主义思想是（  ）', options: ['A.当代中国马克思主义、二十一世纪的马克思主义', 'B.中华文化和中国精神的时代精华', 'C.是马克思主义中国化时代化新的飞跃', 'D.是“两个结合”的重大成果'], answer: 'ABCD' },
+            { type: '多选', chapter: '导论', q: '习近平新时代中国特色社会主义思想深化了对（  ）的认识。', options: ['A.共产党执政规律', 'B.社会主义建设规律', 'C.人类社会发展规律', 'D.人与自然之间关系'], answer: 'ABC' },
+
+            // ---- 第一章 新时代坚持和发展中国特色社会主义 ----
+            { type: '单选', chapter: '第一章', q: '十八大以来，我国发展新的历史方位是（  ）', options: ['A.全面建成小康社会', 'B.我国依然长期处于社会主义初级阶段', 'C.中国特色社会主义进入新时代', 'D.踏上了实现第二个百年奋斗目标的新征程'], answer: 'C' },
+            { type: '单选', chapter: '第一章', q: '为中国特色社会主义奠定思想前提和理论基础，我们必须始终坚持、毫不动摇的是（  ）', options: ['A.实现共产主义的理想', 'B.始终为人民服务', 'C.科学社会主义基本原则', 'D.坚持和发展中国特色社会主义'], answer: 'C' },
+            { type: '单选', chapter: '第一章', q: '中国特色社会主义进入新时代的依据是（  ）', options: ['A.我国社会主要矛盾发生了变化', 'B.指导思想发生了变化', 'C.习近平新时代中国特色社会主义思想的创立', 'D.全面建成了小康社会'], answer: 'A' },
+            { type: '单选', chapter: '第一章', q: '十八大以来，我们党形成并推进了中国特色社会主义事业的总体布局是（  ）', options: ['A.五位一体', 'B.四个全面', 'C.全面依法治国', 'D.全面从严治党'], answer: 'A' },
+            { type: '单选', chapter: '第一章', q: '实现中华民族伟大复兴的必由之路是（  ）', options: ['A.中华民族大团结之路', 'B.社会发展之路', 'C.人民民主专政之路', 'D.中国特色社会主义道路'], answer: 'D' },
+            { type: '单选', chapter: '第一章', q: '世界社会主义发展史有（  ）', options: ['A.40多年', 'B. 70多年', 'C.170多年', 'D.500多年'], answer: 'D' },
+            { type: '单选', chapter: '第一章', q: '科学社会主义基本原则第一次得到全面阐述的是在（  ）', options: ['A. 《资本论》', 'B. 《德意志意识形态》', 'C.《共产党宣言》', 'D.《反杜林论》'], answer: 'C' },
+            { type: '单选', chapter: '第一章', q: '改革开放以来，成为中国共产党理论和实践主题的是（  ）', options: ['A. 坚持和发展中国特色社会主义', 'B. 坚持全面深化改革', 'C.坚持全心全意为人民服务', 'D.不断提高生产力水平'], answer: 'A' },
+            { type: '单选', chapter: '第一章', q: '意味着中华民族迎来从站起来、富起来到强起来的伟大飞跃的是（  ）', options: ['A.全面建成小康社会', 'B.中国特色社会主义进入新时代', 'C.踏上了实现第二个百年奋斗目标新征程', 'D.形成了习近平新时代中国特色社会主义思想'], answer: 'B' },
+            { type: '单选', chapter: '第一章', q: '如何跳出治乱兴衰的历史周期率？第二个答案是（  ）', options: ['A.人民监督', 'B.民主新路', 'C.自我革命', 'D.自我净化'], answer: 'C' },
+            { type: '单选', chapter: '第一章', q: '四个自信中最基础、最广泛和最持久的是（  ）', options: ['A.道路自信', 'B.理论自信', 'C.制度自信', 'D.文化自信'], answer: 'D' },
+            { type: '单选', chapter: '第一章', q: '新时代十年的伟大变革，在党史、新中国史、改革开放史、社会主义发展史、（  ）上具有里程碑意义。', options: ['A.共和国史', 'B.中华民族发展史', 'C.人类文明发展史', 'D.社会主义建设史'], answer: 'B' },
+            { type: '单选', chapter: '第一章', q: '中华民族迎来了从站起来、富起来、强起来的伟大飞跃，实现（  ）进入了不可逆转的历史进程。', options: ['A.中华民族伟大复兴', 'B.全面推进乡村振兴', 'C.全面建成小康社会', 'D.建设社会主义现代化'], answer: 'A' },
+            { type: '单选', chapter: '第一章', q: '中国特色社会主义是（  ）的选择。', options: ['A. 中国共产党和民主党派人士', 'B. 农民和无产阶级', 'C. 历史和人民', 'D. 无产阶级和知识分子'], answer: 'C' },
+            { type: '单选', chapter: '第一章', q: '新时代我国社会主要矛盾是（  ）', options: ['A.人民对于建立先进工业国的需要同落后农业国现实之间的矛盾', 'B.人民日益增长的物质文化需要同落后的社会生产之间的矛盾', 'C.人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾', 'D.人民对实现现代化强国的需要和现实生产力落后之间的矛盾'], answer: 'C' },
+            { type: '多选', chapter: '第一章', q: '下列属于科学社会主义基本原则的有（  ）', options: ['A.无产阶级政党是无产阶级先锋队，坚持党的领导', 'B.无产阶级革命以建立无产阶级专政为目的', 'C.生产资料公有制基础上组织生产，满足全体社会成员需要', 'D.实行按劳分配，有计划调节社会生产', 'E.最终消灭阶级剥削，实现人的全面自由发展'], answer: 'ABCDE' },
+            { type: '多选', chapter: '第一章', q: '改革开放以来取得一切成绩和进步的根本原因，归结起来就是：（  ）', options: ['A.开辟了中国特色社会主义道路', 'B.形成了中国特色社会主义理论体系', 'C.确立了中国特色社会主义制度', 'D.发展了中国特色社会主义文化'], answer: 'ABCD' },
+            { type: '多选', chapter: '第一章', q: '下列属于中国特色鲜明特色的是（  ）', options: ['A.社会主义本质论', 'B.社会主义初级阶段论', 'C.社会主义市场经济论', 'D.全过程人民民主'], answer: 'ABCD' },
+            { type: '多选', chapter: '第一章', q: '四个自信是指（  ）', options: ['A.道路自信', 'B.理论自信', 'C.制度自信', 'D.文化自信'], answer: 'ABCD' },
+            { type: '多选', chapter: '第一章', q: '中国特色社会主义理论体系包括（  ）', options: ['A. 毛泽东思想', 'B. 邓小平理论', 'C. 三个代表重要思想', 'D. 科学发展观', 'E. 习近平新时代中国特色社会主义思想'], answer: 'BCDE' },
+            { type: '判断', chapter: '第一章', q: '中国特色社会主义理论体系，深刻回答了新民主主义革命和社会主义革命的重要问题。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第一章', q: '五位一体总体布局中经济建设是基础。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '“四个全面”战略布局：全面建设社会主义现代化国家居于引领地位。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '中国共产党为什么能，中国特色社会主义为什么好，归根到底是马克思主义行。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '我国社会主要矛盾变化，代表我国已经进入发达国家行列。', options: ['正确', '错误'], answer: '错误' },
+            { type: '简答', chapter: '第一章', q: '简述党在社会主义初级阶段的基本路线。', options: null, answer: '领导和团结全国各族人民，以经济建设为中心，坚持四项基本原则，坚持改革开放，自力更生，艰苦创业，为把我国建设成为富强民主文明和谐美丽的社会主义现代化强国而奋斗。' },
+            { type: '简答', chapter: '第一章', q: '简述中国特色社会主义进入新时代的重大意义', options: null, answer: '意味着近代以来久经磨难的中华民族迎来了从站起来、富起来到强起来的伟大飞跃，迎来实现中华民族伟大复兴的光明前景；意味着科学社会主义在21世纪的中国焕发出强大生机活力，在世界高举中国特色社会主义伟大旗帜；意味着中国特色社会主义道路、理论、制度、文化不断发展，拓展发展中国家走向现代化的途径，给世界上那些既希望加快发展又希望保持自身独立的国家和民族提供全新选择，为解决人类问题贡献中国智慧和中国方案。' },
+
+            // ---- 第二章 以中国式现代化全面推进中华民族伟大复兴 ----
+            { type: '单选', chapter: '第二章', q: '2021年7月1日，我们实现了（  ）', options: ['A.全面建成小康社会', 'B.社会主义现代化国家', 'C.社会主义现代化强国', 'D.中华民族伟大复兴'], answer: 'A' },
+            { type: '单选', chapter: '第二章', q: '到2035年，我国将（  ）', options: ['A.全面建成小康社会', 'B.实现民族复兴', 'C.建成富强美丽现代化强国', 'D.基本实现社会主义现代化'], answer: 'D' },
+            { type: '单选', chapter: '第二章', q: '百年奋斗、牺牲、创造归结为一个主题是（  ）', options: ['A.建立新中国', 'B.追求共同富裕', 'C.实现中华民族伟大复兴', 'D.实现人民美好生活向往'], answer: 'C' },
+            { type: '单选', chapter: '第二章', q: '中国梦是（  ）相统一的梦', options: ['A.国家情怀、民族情怀、人民情怀', 'B.国家情怀、民族情怀、社会情怀', 'C.民族情怀、世界情怀、人民情怀', 'D.国家情怀、家庭情怀、人民情怀'], answer: 'A' },
+            { type: '单选', chapter: '第二章', q: '全面建成小康社会比联合国2030减贫目标提早（  ）', options: ['A.10年', 'B.15年', 'C.8年', 'D.20年'], answer: 'A' },
+            { type: '单选', chapter: '第二章', q: '现代化强国两步走，基本实现现代化时间较原三步走提早（  ）', options: ['A.10年', 'B.15年', 'C.8年', 'D.20年'], answer: 'B' },
+            { type: '单选', chapter: '第二章', q: '强国建设、民族复兴唯一正确道路是（  ）', options: ['A 中国式现代化', 'B.西方式现代化', 'C.美国式现代化', 'D.欧洲式现代化'], answer: 'A' },
+            { type: '单选', chapter: '第二章', q: '奠定根本政治前提和制度基础的时期是（  ）', options: ['A.新民主主义革命时期', 'B.社会主义革命和建设时期', 'C.改革开放时期', 'D.新时代'], answer: 'B' },
+            { type: '单选', chapter: '第二章', q: '提供充满活力体制保证和物质条件的时期是（  ）', options: ['A.新民主主义革命时期', 'B.社会主义革命和建设时期', 'C.改革开放和社会主义现代化建设时期', 'D.新时代'], answer: 'C' },
+            { type: '单选', chapter: '第二章', q: '中国式现代化区别西方现代化显著标志是（  ）', options: ['A.人口规模巨大的现代化', 'B.全体人民共同富裕的现代化', 'C.物质精神相协调现代化', 'D.人与自然和谐共生现代化'], answer: 'B' },
+            { type: '单选', chapter: '第二章', q: '直接关系中国式根本方向、前途命运的是（  ）', options: ['A.中国共产党的领导', 'B.中国特色社会主义', 'C.高质量发展', 'D.全过程人民民主'], answer: 'A' },
+            { type: '单选', chapter: '第二章', q: '中国式现代化崇高追求是（  ）', options: ['A.人口规模巨大', 'B.共同富裕', 'C.物质文明和精神文明相协调', 'D.人与自然和谐共生'], answer: 'C' },
+            { type: '单选', chapter: '第二章', q: '中国式现代化鲜明特点是（  ）', options: ['A.人口规模巨大', 'B.共同富裕', 'C.物质精神协调', 'D.人与自然和谐共生'], answer: 'D' },
+            { type: '单选', chapter: '第二章', q: '中国式现代化突出特征是（  ）', options: ['A.人口规模巨大', 'B.共同富裕', 'C.物质精神协调', 'D.走和平发展道路'], answer: 'D' },
+            { type: '单选', chapter: '第二章', q: '中国共产党最显著精神标识是（  ）', options: ['A.团结奋斗', 'B.艰苦创业', 'C.自强不息', 'D.守正创新'], answer: 'A' },
+            { type: '多选', chapter: '第二章', q: '中国梦的本质是(  )', options: ['A.国家富强', 'B.社会和谐', 'C.民族振兴', 'D.人民幸福'], answer: 'ACD' },
+            { type: '多选', chapter: '第二章', q: '推进中国式现代化需要正确处理的重大关系是（  ）', options: ['A.顶层设计与实践探索', 'B.战略与策略', 'C.守正与创新', 'D.效率与公平', 'E.独立自主与对外开放'], answer: 'ABCDE' },
+            { type: '多选', chapter: '第二章', q: '小康的“全面”指发展的（  ）', options: ['A.平衡性', 'B.主动性', 'C.协调性', 'D.可持续性'], answer: 'ACD' },
+            { type: '多选', chapter: '第二章', q: '新发展理念的根和魂是（  ）', options: ['A.为人民谋幸福', 'B.为人民谋复兴', 'C.为民族谋复兴', 'D.为民族谋幸福'], answer: 'AC' },
+            { type: '多选', chapter: '第二章', q: '2035基本实现现代化目标要求有(  )', options: ['A.经济科技大幅跃升，跻身创新型国家前列', 'B.全过程人民民主充分保障，治理现代化基本实现', 'C.文化软实力显著增强，中华文化影响力更广', 'D.生态根本好转，美丽中国基本实现'], answer: 'ABCD' },
+            { type: '多选', chapter: '第二章', q: '坚持和发展中国特色社会主义总任务是（  ）', options: ['A.实现社会主义现代化和中华民族伟大复兴', 'B.分两步走本世纪中叶建成现代化强国', 'C.以中国式现代化推进民族复兴', 'D.基本解决温饱问题'], answer: 'ABC' },
+            { type: '多选', chapter: '第二章', q: '我国发展战略性有利条件（  ）', options: ['A.党的坚强领导', 'B.制度显著优势', 'C.长期快速发展坚实基础', 'D.长期稳定社会环境', 'E.自信自强精神力量'], answer: 'ABCDE' },
+            { type: '多选', chapter: '第二章', q: '新时代新征程党的中心任务（  ）', options: ['A.全面建成社会主义现代化强国', 'B.实现第二个百年奋斗目标', 'C.以中国式现代化全面推进中华民族伟大复兴', 'D.全面建成共同富裕'], answer: 'ABC' },
+            { type: '多选', chapter: '第二章', q: '新时代成功拓展中国式现代化的原因（  ）', options: ['A.新思想提供根本遵循', 'B.构建清晰科学理论体系', 'C.完整战略规划部署', 'D.历史性成就提供制度、物质、精神支撑'], answer: 'ABCD' },
+            { type: '多选', chapter: '第二章', q: '推进中国式现代化五大重大原则（  ）', options: ['A.坚持和加强党的全面领导', 'B.坚持中国特色社会主义道路', 'C.坚持以人民为中心发展思想', 'D.坚持深化改革开放', 'E.坚持发扬斗争精神'], answer: 'ABCDE' },
+            { type: '判断', chapter: '第二章', q: '中国梦是中华民族伟大复兴的形象表达。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '2020年脱贫攻坚对全球减贫贡献率超80%。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '2035年我国将在创新型国家中遥遥领先。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '中国式现代化是中国共产党领导的社会主义现代化，管总、管根本。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '要把创新摆在国家发展全局突出位置，塑造发展新动能。', options: ['正确', '错误'], answer: '正确' },
+            { type: '简答', chapter: '第二章', q: '简述中国式现代化的本质要求。', options: null, answer: '坚持中国共产党领导，坚持中国特色社会主义，实现高质量发展，发展全过程人民民主，丰富人民精神世界，实现全体人民共同富裕，促进人与自然和谐共生，推动构建人类命运共同体，创造人类文明新形态。' },
+            { type: '简答', chapter: '第二章', q: '为什么说中国式现代化创造了人类文明新形态？', options: null, answer: '第一，中国式现代化打破“现代化=西方化”迷思，提供全新现代化模式；第二，中国式现代化超越西方现代化固有弊端，创新现代化理论与实践；第三，为广大发展中国家独立自主走向现代化提供全新选择，丰富人类现代化道路多样性。' },
+
+            // ---- 第三章 坚持党的全面领导 ----
+            { type: '单选', chapter: '第三章', q: '（）把党的领导制度明确为我国根本领导制度', options: ['A.十九届六中全会', 'B.十八届三中全会', 'C.十八届四中全会', 'D.十九届四中全会'], answer: 'D' },
+            { type: '单选', chapter: '第三章', q: '坚持党的全面领导是坚持和发展（）必由之路', options: ['A.新时代强国', 'B.中国式现代化', 'C.中国特色社会主义', 'D.人类文明新形态'], answer: 'C' },
+            { type: '单选', chapter: '第三章', q: '维护党中央权威集中统一领导最关键是坚决维护（）', options: ['A.习近平同志党中央的核心、全党的核心地位', 'B.国家治理现代化', 'C.中华民族伟大复兴中国梦', 'D.中国特色社会主义制度'], answer: 'A' },
+            { type: '单选', chapter: '第三章', q: '任何领导集体都要有核心，体现马克思主义建党观点（）', options: ['A.确立维护无产阶级政党领导核心', 'B.一党专政', 'C.人民民主专政', 'D.领袖绝对权威'], answer: 'A' },
+            { type: '单选', chapter: '第三章', q: '下列不属于健全党的全面领导制度的是（）', options: ['A.必须坚持民主集中制', 'B.完善党在各类组织发挥领导作用制度', 'C.完善党协调各方机制', 'D.党组织直接包揽所有行政事务'], answer: 'A' },
+            { type: '单选', chapter: '第三章', q: '（）确立各省委向中央报告工作制度', options: ['A.土地革命', 'B.抗日战争', 'C.解放战争', 'D.新中国成立'], answer: 'A' },
+            { type: '单选', chapter: '第三章', q: '中国特色社会主义制度优势主要来源是党的（）', options: ['A.组织优势', 'B.自身优势', 'C.领导优势', 'D.政治优势'], answer: 'B' },
+            { type: '单选', chapter: '第三章', q: '党总揽全局、协调各方的“月”是（）', options: ['A.政协', 'B.军队', 'C.法院', 'D.中国共产党'], answer: 'D' },
+            { type: '单选', chapter: '第三章', q: '党的领导关系中国特色社会主义（）', options: ['A.性质和基本原则', 'B.性质、方向和命运', 'C.方向、道路和原则', 'D.原则和正确方向'], answer: 'B' },
+            { type: '单选', chapter: '第三章', q: '取得今天伟大成就最根本是有（）', options: ['A.中国特色社会主义文化', 'B.中国特色社会主义道路', 'C.中国共产党的坚强领导', 'D.中国特色社会主义制度'], answer: 'C' },
+            { type: '多选', chapter: '第三章', q: '全面加强党的领导提升党（）群众能力', options: ['A.要求群众', 'B.组织群众', 'C.动员群众', 'D.联系群众'], answer: 'BCD' },
+            { type: '多选', chapter: '第三章', q: '党员干部要不断提高（）', options: ['A.政治执行力', 'B.政治领导力', 'C.政治领悟力', 'D.政治判断力'], answer: 'ACD' },
+            { type: '多选', chapter: '第三章', q: '落实党中央决策全链条机制包括（）', options: ['A.定期报告', 'B.跟踪问效', 'C.监督问责', 'D.检查通报'], answer: 'ABCD' },
+            { type: '多选', chapter: '第三章', q: '关于党的领导制度说法正确的是（）', options: ['A.是我国根本领导制度', 'B.是制度建设关键', 'C.事关国家治理根本', 'D.是完备制度体系'], answer: 'ABCD' },
+            { type: '多选', chapter: '第三章', q: '完善党协调各方机制要求（）', options: ['A.党委统筹全局协调各部门', 'B.深化机构改革理顺职责', 'C.提升科学民主依法执政水平', 'D.调动各方积极性创造性'], answer: 'ABCD' },
+            { type: '简答', chapter: '第三章', q: '党的领导是全面、系统、整体的，是否意味着党组织包揽包办一切？', options: null, answer: '不是。党的全面领导指各级各类组织发挥领导核心作用，总揽全局、协调各方，统筹协调各项工作，充分调动各方面积极性，而非事无巨细包揽所有具体事务。' },
+            { type: '简答', chapter: '第三章', q: '如何健全党的全面领导制度？', options: null, answer: '第一，完善党在各种组织中发挥领导作用的制度；第二，完善党协调各方的机制；第三，完善党领导各项事业的具体制度。' },
+
+            // ---- 第四章 坚持以人民为中心 ----
+            { type: '单选', chapter: '第四章', q: '江山就是人民、人民就是江山揭示（）辩证关系', options: ['A.人民与政权', 'B.人民与政府', 'C.人民与中国共产党', 'D.人民与国家主权'], answer: 'C' },
+            { type: '单选', chapter: '第四章', q: '共产党根本政治立场、马克思主义政党显著标志是（）', options: ['A.一个中国原则', 'B.人民立场', 'C.为人民谋幸福', 'D.民族复兴'], answer: 'B' },
+            { type: '单选', chapter: '第四章', q: '中国共产党初心和使命是（）', options: ['A.推翻三座大山', 'B.为中国人民谋幸福、为中华民族谋复兴', 'C.实现共同富裕', 'D.祖国统一'], answer: 'B' },
+            { type: '单选', chapter: '第四章', q: '马克思主义最鲜明品格是（）', options: ['A.人民性', 'B.科学性', 'C.开放性', 'D.时代性'], answer: 'A' },
+            { type: '单选', chapter: '第四章', q: '时代是出卷人，我们是答卷人，（）是阅卷人', options: ['A.人民', 'B.公民', 'C.政府', 'D.国家'], answer: 'A' },
+            { type: '单选', chapter: '第四章', q: '创造历史真正动力、社会进步主体力量是（）', options: ['A.公民', 'B.农民', 'C.人民', 'D.英雄'], answer: 'C' },
+            { type: '单选', chapter: '第四章', q: '社会主义本质要求、人民共同期盼是（）', options: ['A.美好生活', 'B.共同富裕', 'C.消灭剥削', 'D.共同致富'], answer: 'B' },
+            { type: '单选', chapter: '第四章', q: '中国特色社会主义价值目标是人的（）', options: ['A.奋斗目标', 'B.全面发展', 'C.理论起点', 'D.基本原则'], answer: 'B' },
+            { type: '单选', chapter: '第四章', q: '党性与人民性表述错误的是（）', options: ['A.党性寓于人民性', 'B.二者统一一致', 'C.党性高于人民性', 'D.无脱离彼此的一方'], answer: 'C' },
+            { type: '单选', chapter: '第四章', q: '人民对美好生活向往从根本回答（）', options: ['A.满足谁', 'B.为了谁', 'C.需要谁', 'D.依靠谁'], answer: 'B' },
+            { type: '单选', chapter: '第四章', q: '人民群众是社会实践主体，对应古语（）', options: ['A.大鹏之动，非一羽之轻也；骐骥之速，非一足之力也', 'B.人民至上生命至上', 'C.江山就是人民', 'D.水能载舟亦能覆舟'], answer: 'B' },
+            { type: '单选', chapter: '第四章', q: '党一切工作价值取向根本标准是（）满意', options: ['A.领导', 'B.群众', 'C.世界', 'D.企业家'], answer: 'B' },
+            { type: '单选', chapter: '第四章', q: '党的生命线和根本工作路线（）', options: ['A.群众路线', 'B.干部路线', 'C.文化路线', 'D.经济路线'], answer: 'A' },
+            { type: '单选', chapter: '第四章', q: '中国式现代化重要特征、社会主义本质要求是（）', options: ['A.共同富裕', 'B.人与自然和谐共生', 'C.和平发展', 'D.文化强国'], answer: 'A' },
+            { type: '单选', chapter: '第四章', q: '党的根本宗旨是（）', options: ['A.全心全意为人民服务', 'B.服务资本', 'C.服务领导', 'D.服务世界'], answer: 'A' },
+            { type: '多选', chapter: '第四章', q: '为什么人民是真正英雄（）', options: ['A.中华民族发展史人民书写', 'B.中华文明人民创造', 'C.民族精神人民培育', 'D.伟大飞跃人民奋斗得来'], answer: 'ABCD' },
+            { type: '多选', chapter: '第四章', q: '共产党不代表（）利益', options: ['A.人民利益', 'B.利益集团', 'C.权势团体', 'D.特权阶层'], answer: 'ABCD' },
+            { type: '多选', chapter: '第四章', q: '对共同富裕理解正确（）', options: ['A.社会主义本质要求、中国式现代化特征', 'B.全体人民共同富裕', 'C.只追求物质富裕', 'D.不是平均主义'], answer: 'ABD' },
+            { type: '多选', chapter: '第四章', q: '扎实推进共同富裕原则（）', options: ['A.勤劳创新致富', 'B.坚持基本经济制度', 'C.循序渐进', 'D.高质量发展'], answer: 'ABCD' },
+            { type: '多选', chapter: '第四章', q: '分配制度体系（）', options: ['A.按劳分配为主体', 'B.多种分配并存', 'C.初次再三次分配配套', 'D.单一按劳分配'], answer: 'ABC' },
+            { type: '判断', chapter: '第四章', q: '人民是历史创造者，决定党和国家前途命运。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '组织路线是党的生命线根本工作路线。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '党根基、血脉、力量在人民。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '水能载舟亦能覆舟，民心决定事业成败。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '党性和人民性是统一一致的。', options: ['正确', '错误'], answer: '正确' },
+            { type: '简答', chapter: '第四章', q: '为什么要坚持以人民为中心？', options: null, answer: '（1）人民是创造历史的根本动力；（2）江山就是人民、人民就是江山；（3）党依靠人民创造历史伟业；（4）人民是党的工作最高裁决者和最终评判者。' },
+            { type: '简答', chapter: '第四章', q: '如何理解人民对美好生活的向往是党的奋斗目标？', options: null, answer: '（1）坚持人民至上，始终把人民放在最高位置；（2）为人民谋幸福是党的初心使命；（3）顺应我国社会主要矛盾转化，回应群众新需求。' },
+
+            // ---- 第五章 全面深化改革 ----
+            { type: '单选', chapter: '第五章', q: '破解发展难题、化解风险依靠（）', options: ['A.全面建成小康社会', 'B.全面深化改革', 'C.全面依法治国', 'D.全面从严治党'], answer: 'B' },
+            { type: '单选', chapter: '第五章', q: '全面深化改革出发点落脚点是（）', options: ['A.促进社会公平正义、增进人民福祉', 'B.为人民谋幸福民族复兴', 'C.国家富强人民幸福', 'D.解放发展生产力、增强活力'], answer: 'A' },
+            { type: '单选', chapter: '第五章', q: '全面深化改革重点是（）', options: ['A.关键环节改革', 'B.经济体制改革', 'C.制度建设', 'D.统筹改革稳定'], answer: 'B' },
+            { type: '单选', chapter: '第五章', q: '符合中国特色改革方法是（）', options: ['A.摸着石头过河', 'B.处理改革发展稳定', 'C.顶层设计', 'D.改革法治同步'], answer: 'A' },
+            { type: '单选', chapter: '第五章', q: '发展开放型经济以（）为重点', options: ['A.一带一路建设', 'B.走出去', 'C.引进来走出去并重', 'D.陆海内外联动'], answer: 'A' },
+            { type: '单选', chapter: '第五章', q: '改革价值取向坚持（）', options: ['A.以人民为中心', 'B.社会主义本质', 'C.党的宗旨', 'D.社会主义发展'], answer: 'A' },
+            { type: '单选', chapter: '第五章', q: '我国开放型经济体系（）', options: ['A.引进来走出去结合', 'B.互利共赢多元平衡安全高效', 'C.更大范围更深层次', 'D.国内国际双循环'], answer: 'B' },
+            { type: '单选', chapter: '第五章', q: '中国特色社会主义制度执行能力集中体现（）', options: ['A.人民当家制度', 'B.党的领导制度', 'C.国家治理体系治理能力', 'D.行政体制'], answer: 'C' },
+            { type: '单选', chapter: '第五章', q: '国家制度优势第一条是（）', options: ['A.集中力量办大事', 'B.人民当家作主', 'C.以人民为中心', 'D.坚持党的集中统一领导'], answer: 'D' },
+            { type: '单选', chapter: '第五章', q: '一方有难八方支援体现优势（）', options: ['A.人民当家', 'B.以人民为中心', 'C.全国一盘棋', 'D.改革创新'], answer: 'C' },
+            { type: '单选', chapter: '第五章', q: '开放型世界经济首要之义（）', options: ['A.反对保护主义', 'B.合作共赢', 'C.反对单边主义', 'D.共商共建共享'], answer: 'A' },
+            { type: '单选', chapter: '第五章', q: '发展根本目的是（）', options: ['A.消除贫困', 'B.增进民生福祉', 'C.跳出周期率', 'D.促进稳定'], answer: 'B' },
+            { type: '单选', chapter: '第五章', q: '2035年目标（）', options: ['A.制度成熟', 'B.基本实现治理现代化', 'C.全面实现治理现代化', 'D.建成法治国家'], answer: 'B' },
+            { type: '单选', chapter: '第五章', q: '改革目的是推动社会主义制度（）', options: ['A.自我完善发展', 'B.提升实效', 'C.突出人民性', 'D.整体推进'], answer: 'A' },
+            { type: '多选', chapter: '第五章', q: '实行改革开放决策依据（）', options: ['A.对党和国家前途把握', 'B.对建设实践总结', 'C.对时代潮流洞察', 'D.人民期盼体悟'], answer: 'ABCD' },
+            { type: '多选', chapter: '第五章', q: '改革开放新时期主要任务（）', options: ['A.探索正确道路', 'B.解放发展生产力致富', 'C.全面小康开启新征程', 'D.提供体制物质保障'], answer: 'ABD' },
+            { type: '多选', chapter: '第五章', q: '改革开放定位（）', options: ['A.党的伟大觉醒', 'B.中华民族伟大革命', 'C.决定当代中国关键一招', 'D.民族复兴关键一步'], answer: 'ABC' },
+            { type: '多选', chapter: '第五章', q: '全面深化改革必要性（）', options: ['A.伟大斗争重要方面', 'B.顺应世界大势', 'C.破解国内难题', 'D.事关党执政根基'], answer: 'ABCD' },
+            { type: '多选', chapter: '第五章', q: '深化改革成功条件（）', options: ['A.党集中统一领导', 'B.完善中国特色社会主义制度', 'C.完善国家治理体系', 'D.以人民为中心'], answer: 'ABCD' },
+            { type: '多选', chapter: '第五章', q: '开放大门越开越大原因（）', options: ['A.开放进步封闭落后', 'B.繁荣必由之路', 'C.基本国策', 'D.以开放促改革发展'], answer: 'ABCD' },
+            { type: '多选', chapter: '第五章', q: '治理体系与治理能力关系（）', options: ['A.二者等同', 'B.体系完备能力一定强', 'C.好体系提升能力', 'D.强能力发挥体系效能'], answer: 'CD' },
+            { type: '多选', chapter: '第五章', q: '改革开放是（）', options: ['A.伟大觉醒', 'B.伟大革命', 'C.决定当代中国命运关键一步', 'D.民族复兴关键一招'], answer: 'ABD' },
+            { type: '多选', chapter: '第五章', q: '新时代深化改革是深刻革命（）', options: ['A.涉险滩闯难关', 'B.思想组织制度全面变革', 'C.人民广泛参与', 'D.系统整体制度创新'], answer: 'ABCD' },
+            { type: '多选', chapter: '第五章', q: '改革正确方向要求（）', options: ['A.坚持党的领导', 'B.完善社会主义制度', 'C.以人民为中心', 'D.解放思想生产力活力'], answer: 'ABCD' },
+            { type: '判断', chapter: '第五章', q: '发展是一切问题出发点落脚点。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第五章', q: '全面深化改革总目标：完善发展中国特色社会主义制度，推进国家治理体系治理能力现代化。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '十八届三中全会顶层设计部署全面深化改革。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '全面深化改革坚持以人民为中心价值取向。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '改革必须按部就班，不能大胆探索。', options: ['正确', '错误'], answer: '错误' },
+            { type: '简答', chapter: '第五章', q: '全面深化改革开放如何坚持正确方法论？', options: null, answer: '1.增强改革系统性、整体性、协同性；2.顶层设计与摸着石头过河相结合；3.统筹改革、发展、稳定；4.胆子要大、步子要稳；5.重大改革于法有据。' },
+            { type: '简答', chapter: '第五章', q: '为什么说改革开放永无止境？', options: null, answer: '1.社会基本矛盾运动客观规律决定；2.世界社会主义实践经验总结；3.党和事业持续发展必然要求；4.坚持历史唯物主义科学态度。' },
+
+            // ---- 第六章 推动高质量发展（新发展理念） ----
+            { type: '单选', chapter: '第六章', q: '关于新发展理念说法错误（）', options: ['A.共享解决内外联动', 'B.开拓政治经济学新境界', 'C.回答发展动力目的等问题', 'D.绿色解决人与自然'], answer: 'A' },
+            { type: '单选', chapter: '第六章', q: '经济发展是（）上升过程', options: ['A.螺旋式', 'B.回旋式', 'C.直线式', 'D.波动式'], answer: 'A' },
+            { type: '单选', chapter: '第六章', q: '宏观治理主要手段财政+（）政策', options: ['A.货币', 'B.投资', 'C.消费', 'D.产业'], answer: 'A' },
+            { type: '单选', chapter: '第六章', q: '农业是中国特色（）规模经营', options: ['A.全方位', 'B.均等', 'C.统一', 'D.适度'], answer: 'D' },
+            { type: '单选', chapter: '第六章', q: '协调发展增强发展（）', options: ['A.整体性', 'B.可持续性', 'C.系统性', 'D.全局性'], answer: 'A' },
+            { type: '单选', chapter: '第六章', q: '国家经济现代化重要标志（）', options: ['A.城乡区域体系', 'B.市场体系', 'C.现代化产业体系', 'D.开放体系'], answer: 'C' },
+            { type: '单选', chapter: '第六章', q: '建设（）高标准市场体系', options: ['A.高效率', 'B.高规格', 'C.高质量', 'D.高标准'], answer: 'D' },
+            { type: '单选', chapter: '第六章', q: '我国中长期发展主题（）', options: ['A.高质量发展', 'B.脱贫攻坚', 'C.供给侧改革', 'D.高速发展'], answer: 'A' },
+            { type: '单选', chapter: '第六章', q: '共享发展解决（）问题', options: ['A.社会公平正义', 'B.发展动力', 'C.发展不平衡', 'D.内外联动'], answer: 'A' },
+            { type: '单选', chapter: '第六章', q: '市场经济体制关键处理（）关系', options: ['A.国家企业', 'B.政府市场', 'C.国家市场', 'D.政府企业'], answer: 'B' },
+            { type: '多选', chapter: '第六章', q: '把握新发展理念维度（）', options: ['A.问题导向', 'B.忧患意识', 'C.根本宗旨', 'D.客观规律'], answer: 'ABC' },
+            { type: '多选', chapter: '第六章', q: '供需良性循环：供给创造、需求牵引（）', options: ['A.需求创造供给', 'B.供给创造需求', 'C.需求牵引供给', 'D.供给牵引需求'], answer: 'BC' },
+            { type: '多选', chapter: '第六章', q: '新阶段面临新（）', options: ['A.战略机遇', 'B.战略要求', 'C.战略任务', 'D.战略环境'], answer: 'ABCD' },
+            { type: '多选', chapter: '第六章', q: '乡村振兴处理关系（）', options: ['A.长短目标', 'B.获得感与阶段', 'C.顶层基层', 'D.市场政府'], answer: 'ABCD' },
+            { type: '多选', chapter: '第六章', q: '基本经济制度两个毫不动摇（）', options: ['A.创新公有制', 'B.巩固发展公有制', 'C.扶持集体经济', 'D.鼓励支持引导非公'], answer: 'BD' },
+            { type: '简答', chapter: '第六章', q: '如何理解高质量发展重大战略意义？', options: null, answer: '1.为现代化建设提供坚实物质基础；2.满足人民美好生活需要、扎实推进共同富裕；3.防范化解重大风险，保障国家长治久安。' },
+            { type: '简答', chapter: '第六章', q: '论述新发展理念科学内涵与实践要求', options: null, answer: '1.创新：第一动力，解决发展动力，坚持创新核心地位；2.协调：内在要求，解决不平衡，增强发展整体性；3.绿色：永续条件，人与自然和谐，绿色转型；4.开放：必由之路，内外联动，扩大高水平开放；5.共享：本质要求，公平正义，全民共建共享共同富裕。' },
+
+            // ---- 第七章 社会主义现代化建设的教育、科技、人才战略 ----
+            { type: '单选', chapter: '第七章', q: '（）是第一生产力', options: ['A.人才', 'B.资源', 'C.科技', 'D.环境'], answer: 'C' },
+            { type: '单选', chapter: '第七章', q: '（）是引领发展第一动力、民族进步灵魂', options: ['A.科技', 'B.人才', 'C.创新', 'D.文化'], answer: 'C' },
+            { type: '单选', chapter: '第七章', q: '民族振兴、社会进步基石是（）', options: ['A.经济', 'B.教育', 'C.全面发展', 'D.人才'], answer: 'B' },
+            { type: '单选', chapter: '第七章', q: '建设教育强国根本任务（）', options: ['A.立德树人', 'B.人民满意', 'C.共同富裕', 'D.发展生产力'], answer: 'A' },
+            { type: '单选', chapter: '第七章', q: '国家发展战略支撑是（）', options: ['A.科技自立自强', 'B.人才引进', 'C.共同富裕', 'D.改革开放'], answer: 'A' },
+            { type: '单选', chapter: '第七章', q: '科技创新两翼是科技创新与（）', options: ['A.自主创新', 'B.脱贫攻坚', 'C.守正创新', 'D.科学普及'], answer: 'D' },
+            { type: '单选', chapter: '第七章', q: '科技创新源头是（）', options: ['A.应用研究', 'B.国家实验室', 'C.经济特区', 'D.基础研究'], answer: 'D' },
+            { type: '单选', chapter: '第七章', q: '国之重器（）', options: ['A.科技创新', 'B.新兴产业', 'C.关键核心技术', 'D.高新技术'], answer: 'C' },
+            { type: '单选', chapter: '第七章', q: '完善党中央领导科技体制，健全（）', options: ['A.文化体制', 'B.经济体制', 'C.科技体制', 'D.新型举国体制'], answer: 'D' },
+            { type: '单选', chapter: '第七章', q: '国家战略人才力量源头活水（）', options: ['A.高层次人才', 'B.尖子人才', 'C.青年人才', 'D.领军人才'], answer: 'C' },
+            { type: '单选', chapter: '第七章', q: '科教兴国是我国（）', options: ['A.基本国策', 'B.基本政策', 'C.基本路线', 'D.基本战略'], answer: 'A' },
+            { type: '单选', chapter: '第七章', q: '攀登科技高峰必由之路（）', options: ['A.自主创新', 'B.科技创新', 'C.调查研究', 'D.信息技术'], answer: 'A' },
+            { type: '单选', chapter: '第七章', q: '建设教育强国重要任务（）', options: ['A.提高科技水平', 'B.增强发展动力', 'C.人才队伍建设', 'D.服务高质量发展'], answer: 'D' },
+            { type: '单选', chapter: '第七章', q: '创新引擎点火系是（）', options: ['A.教育', 'B.人才', 'C.改革', 'D.技术'], answer: 'C' },
+            { type: '单选', chapter: '第七章', q: '国家战略科技力量组成（）', options: ['A.科技事业', 'B.国家实验室、科研机构、高校、科技领军企业', 'C.创新体系', 'D.产业体系'], answer: 'B' },
+            { type: '多选', chapter: '第七章', q: '全面建设现代化国家：教育（）科技（）人才（）', options: ['A.根本', 'B.关键', 'C.基础', 'D.改革保证'], answer: 'ABC' },
+            { type: '多选', chapter: '第七章', q: '三大国家战略（）', options: ['A.科教兴国', 'B.人才强国', 'C.创新驱动发展', 'D.乡村振兴'], answer: 'ABC' },
+            { type: '多选', chapter: '第七章', q: '实施科教兴国战略意义（）', options: ['A.应对时代变化', 'B.建设创新型国家', 'C.国际竞争举措', 'D.决胜小康部署'], answer: 'ABC' },
+            { type: '多选', chapter: '第七章', q: '人才强国举措（）', options: ['A.坚持党管人才', 'B.四个尊重', 'C.完善人才布局', 'D.改革人才体制'], answer: 'ABCD' },
+            { type: '多选', chapter: '第七章', q: '创新驱动发展要求（）', options: ['A.四个面向', 'B.增强自主创新', 'C.打赢核心技术攻坚战', 'D.全社会创新'], answer: 'ABCD' },
+            { type: '多选', chapter: '第七章', q: '教育优先发展三个优先（）', options: ['A.规划安排教育', 'B.财政保障教育', 'C.公共资源满足教育', 'D.健全体制机制'], answer: 'ABCD' },
+            { type: '多选', chapter: '第七章', q: '教育四个服务（）', options: ['A.为人民服务', 'B.为党治国理政服务', 'C.巩固发展社会主义制度', 'D.改革开放现代化建设'], answer: 'ABCD' },
+            { type: '多选', chapter: '第七章', q: '教育根本问题（）', options: ['A.培养什么人', 'B.怎样培养人', 'C.为谁培养人', 'D.建设教育强国'], answer: 'ABCD' },
+            { type: '多选', chapter: '第七章', q: '培养人才标准（）', options: ['A.坚定理想信念', 'B.高尚道德爱国情怀', 'C.刻苦学习', 'D.投身实践增长本领'], answer: 'ABCD' },
+            { type: '多选', chapter: '第七章', q: '建设人才强国要求（）', options: ['A.自主培养人才', 'B.建设世界人才高地', 'C.党全面领导人才', 'D.改革人才体制'], answer: 'ABCD' },
+            { type: '判断', chapter: '第七章', q: '高水平科技自立自强是民族复兴战略基石。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第七章', q: '全面现代化强国关键看科技自立自强。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第七章', q: '科技创新是国际战略博弈关键变量。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第七章', q: '掌握教育技术就能掌握竞争主动权。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第七章', q: '党全面领导人才是做好人才根本保证。', options: ['正确', '错误'], answer: '正确' },
+            { type: '简答', chapter: '第七章', q: '简述科学家精神的内涵。', options: null, answer: '1.胸怀祖国、服务人民的爱国精神；2.勇攀高峰、敢为人先的创新精神；3.追求真理、严谨治学的求实精神；4.淡泊名利、潜心研究的奉献精神；5.集智攻关、团结协作的协同精神；6.甘为人梯、奖掖后学的育人精神。' },
+            { type: '简答', chapter: '第七章', q: '如何深化人才发展体制机制改革。', options: null, answer: '1.向用人主体充分授权，压实主体责任、健全监督问责；2.为人才松绑，破除行政化束缚，赋予科研更大自主权，改革经费项目管理；3.改革人才评价体系，破除四唯，以创新价值、能力、贡献为导向，降温人才帽子热。' },
+
+            // ---- 第八章 发展全过程人民民主 ----
+            { type: '单选', chapter: '第八章', q: '独特独有独到民主形式（）', options: ['A.人民民主', 'B.人民当家作主', 'C.协商民主', 'D.民主专政'], answer: 'C' },
+            { type: '单选', chapter: '第八章', q: '社会主义民主政治本质属性（）', options: ['A.人民民主', 'B.党的领导', 'C.宪法', 'D.全过程人民民主'], answer: 'D' },
+            { type: '单选', chapter: '第八章', q: '党领导人民治理国家基本方式（）', options: ['A.依法治国', 'B.系统观念', 'C.全过程民主', 'D.民主集中制'], answer: 'A' },
+            { type: '单选', chapter: '第八章', q: '政党国家最大优势（）', options: ['A.道路优势', 'B.制度优势', 'C.文化优势', 'D.理论优势'], answer: 'B' },
+            { type: '单选', chapter: '第八章', q: '统一战线核心根本问题（）', options: ['A.大团结大联合', 'B.广交朋友', 'C.凝聚人心', 'D.坚持党的领导'], answer: 'D' },
+            { type: '单选', chapter: '第八章', q: '多党合作专门机构（）', options: ['A.全国人大', 'B.人民政协', 'C.人大常委会', 'D.国务院'], answer: 'B' },
+            { type: '单选', chapter: '第八章', q: '社会主义民主实质（）', options: ['A.民主集中制', 'B.人民当家作主', 'C.人大制度', 'D.民族大团结'], answer: 'B' },
+            { type: '单选', chapter: '第八章', q: '国家制度围绕（）构建', options: ['A.执政党', 'B.执政党', 'C.人民当家做主', 'D.国家性质'], answer: 'C' },
+            { type: '单选', chapter: '第八章', q: '各族人民生命线（）', options: ['A.民族团结', 'B.人民当家作主', 'C.以人民为中心', 'D.人民主体地位'], answer: 'A' },
+            { type: '单选', chapter: '第八章', q: '全过程人民民主根本保证（）', options: ['A.人民当家作主', 'B.中国特色社会主义制度', 'C.人民民主专政', 'D.党的领导'], answer: 'D' },
+            { type: '单选', chapter: '第八章', q: '程序民主是民主制度安排（）', options: ['A.程序民主', 'B.协商民主', 'C.人民民主', 'D.全过程人民民主'], answer: 'A' },
+            { type: '单选', chapter: '第八章', q: '宗教工作本质是（）', options: ['A.政治工作', 'B.文化工作', 'C.民族工作', 'D.群众工作'], answer: 'D' },
+            { type: '单选', chapter: '第八章', q: '民族团结之本（）', options: ['A.历史意识', 'B.政治意识', 'C.核心意识', 'D.中华民族共同体意识'], answer: 'D' },
+            { type: '单选', chapter: '第八章', q: '党和人民事业成败关键（）', options: ['A.人心向背力量对比', 'B.社会稳定', 'C.民族团结', 'D.国家统一'], answer: 'A' },
+            { type: '单选', chapter: '第八章', q: '统战工作关键坚持（）', options: ['A.党的领导', 'B.人民当家作主', 'C.求同存异', 'D.社会稳定'], answer: 'C' },
+            { type: '多选', chapter: '第八章', q: '中国特色政治发展道路逻辑（）', options: ['A.历史逻辑', 'B.实践逻辑', 'C.理论逻辑', 'D.系统逻辑'], answer: 'ABC' },
+            { type: '多选', chapter: '第八章', q: '我国基本政治制度（）', options: ['A.多党合作', 'B.民族区域自治', 'C.基层群众自治', 'D.人民代表大会制度'], answer: 'ABC' },
+            { type: '多选', chapter: '第八章', q: '全过程人民民主是党团结人民（）创造', options: ['A.追求民主', 'B.发展民主', 'C.实现民主', 'D.弘扬民主'], answer: 'ABC' },
+            { type: '多选', chapter: '第八章', q: '全过程人民民主统一（）', options: ['A.程序与实质民主', 'B.过程与成果民主', 'C.直接与间接民主', 'D.人民民主与国家意志'], answer: 'ABCD' },
+            { type: '多选', chapter: '第八章', q: '人民行使权力机关（）', options: ['A.全国人大', 'B.地方各级人大', 'C.国务院', 'D.人民代表'], answer: 'AB' },
+            { type: '多选', chapter: '第八章', q: '评判民主最有说服力、最有发言权（）', options: ['A.实践', 'B.人民', 'C.历史', 'D.时代'], answer: 'AB' },
+            { type: '多选', chapter: '第八章', q: '基层民主实现形式（）', options: ['A.村民自治', 'B.居民自治', 'C.企事业单位职工自治', 'D.社团自治'], answer: 'ABC' },
+            { type: '多选', chapter: '第八章', q: '统一战线本质要求（）', options: ['A.大团结大联合', 'B.解决人心力量问题', 'C.推进统一', 'D.民族复兴'], answer: 'AB' },
+            { type: '多选', chapter: '第八章', q: '党对统一战线政治领导（）', options: ['A.政治原则', 'B.政治方向', 'C.重大方针政策', 'D.政治路线'], answer: 'ABC' },
+            { type: '多选', chapter: '第八章', q: '中华民族共同体理念（）', options: ['A.休戚与共', 'B.生死与共', 'C.命运与共', 'D.荣辱与共'], answer: 'ABCD' },
+            { type: '判断', chapter: '第八章', q: '一人一票是全过程人民民主基础。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第八章', q: '人民代表大会制度是基本政治制度。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第八章', q: '民主是一种国家制度。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第八章', q: '走特色政治道路必须保持政治定力。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第八章', q: '人民当家作主是凝聚人心强大法宝。', options: ['正确', '错误'], answer: '错误' },
+            { type: '简答', chapter: '第八章', q: '怎样评价一种民主？', options: null, answer: '1.评判主体：由本国人民、国际社会共同评判，少数国家无权指手画脚；2.评判功效：民主用来解决人民实际问题，不只看投票，更看全过程参与、承诺落地、权力监督；3.评判标准：领导层有序更替、人民管理事务、诉求畅通、决策民主、人才公平进入、党依法执政、权力受监督等多维度指标。' },
+            { type: '简答', chapter: '第八章', q: '怎样理解全过程人民民主是最广泛、最真实、最管用的民主？', options: null, answer: '1.最广泛：覆盖全体人民、各民族各领域，贯通选举协商决策管理监督全链条；2.最真实：党的主张、国家意志、人民意愿统一，群众诉求能转化为政策并落地，民生福祉持续提升；3.最管用：坚持党的集中统一领导，避免西式内耗、群龙无首、选举空许诺、民族对立、基层形式有权无实等弊端，高效治理、凝聚合力。' },
+
+            // ---- 第九章 全面依法治国 ----
+            { type: '单选', chapter: '第九章', q: '全面依法治国首要原因（）', options: ['A.提高法律效率', 'B.保障人民权益', 'C.长期执政', 'D.确保国家长治久安'], answer: 'D' },
+            { type: '单选', chapter: '第九章', q: '全面依法治国目的保障（）', options: ['A.党的执政', 'B.人民根本利益', 'C.长治久安', 'D.社会稳定'], answer: 'B' },
+            { type: '单选', chapter: '第九章', q: '全面依法治国总目标（）', options: ['A.建设法治中国', 'B.法治社会', 'C.法律权威', 'D.法律效率'], answer: 'A' },
+            { type: '单选', chapter: '第九章', q: '中国特色法治道路核心特点（）', options: ['A.法治代替人治', 'B.坚持党的领导', 'C.法律公正', 'D.全民守法'], answer: 'B' },
+            { type: '单选', chapter: '第九章', q: '法律最高地位由（）确立', options: ['A.宪法', 'B.民法', 'C.刑法', 'D.行政法'], answer: 'A' },
+            { type: '单选', chapter: '第九章', q: '立法执法司法守法坚持（）', options: ['A.民主集中', 'B.党的领导', 'C.人民主体', 'D.法律公正'], answer: 'B' },
+            { type: '单选', chapter: '第九章', q: '习近平法治思想核心（）', options: ['A.法律至上', 'B.党的绝对领导', 'C.三者有机统一', 'D.模仿西方法治'], answer: 'C' },
+            { type: '单选', chapter: '第九章', q: '全面依法治国主要原因（）', options: ['A.国际潮流', 'B.群众期待', 'C.保障事业稳定', 'D.外部压力'], answer: 'C' },
+            { type: '单选', chapter: '第九章', q: '全面依法治国基本路径（）', options: ['A.科学立法、严格执法、公正司法、全民守法', 'B.公正立法、科学执法、严格司法、全民守法', 'C.严格立法、科学执法、公正司法、全民守法', 'D.公正立法、严格执法、科学司法、全民守法'], answer: 'A' },
+            { type: '单选', chapter: '第九章', q: '全面依法治国基石（）', options: ['A.法治思维', 'B.法治方式', 'C.法治方法', 'D.法治文化'], answer: 'A' },
+            { type: '单选', chapter: '第九章', q: '全面依法治国实质（）', options: ['A.法治代替人治', 'B.法治人治结合', 'C.法治优于人治', 'D.人治辅助法治'], answer: 'A' },
+            { type: '单选', chapter: '第九章', q: '建设法治中国需要加强（）', options: ['A.法律制度', 'B.法律文化', 'C.法律实施', 'D.以上都是'], answer: 'D' },
+            { type: '单选', chapter: '第九章', q: '公民享有权利同时承担（）', options: ['A.特权', 'B.法律责任', 'C.参与立法', 'D.批评法律'], answer: 'B' },
+            { type: '单选', chapter: '第九章', q: '不属于法治建设要求（）', options: ['A.坚持党的领导', 'B.人民主体', 'C.模仿西方模式', 'D.法律公正'], answer: 'C' },
+            { type: '单选', chapter: '第九章', q: '全面依法治国总抓手（）', options: ['A.以德治国结合', 'B.有法可依', 'C.建设中国特色社会主义法治体系', 'D.科学立法严格执法'], answer: 'C' },
+            { type: '多选', chapter: '第九章', q: '走中国特色法治道路意义（）', options: ['A.体现党的领导', 'B.贴合我国实际', 'C.保障群众权利', 'D.现代化建设'], answer: 'ABC' },
+            { type: '多选', chapter: '第九章', q: '全面依法治国总目标内容（）', options: ['A.建设社会主义法治国家', 'B.法律公正实施', 'C.提升法治观念', 'D.保障长期执政'], answer: 'ABC' },
+            { type: '多选', chapter: '第九章', q: '习近平法治思想观点（）', options: ['A.法律面前人人平等', 'B.三者有机统一', 'C.法律生命力在于实施', 'D.同步推进中西法治'], answer: 'BC' },
+            { type: '多选', chapter: '第九章', q: '保障法律公正关键措施（）', options: ['A.加强监督', 'B.群众立法', 'C.司法独立', 'D.提升司法人员素养'], answer: 'ACD' },
+            { type: '多选', chapter: '第九章', q: '建设法治中国完善（）', options: ['A.立法体制', 'B.普法宣传', 'C.全民法治观念', 'D.法律实施公正'], answer: 'ABCD' },
+            { type: '多选', chapter: '第九章', q: '走特色法治道路理由（）', options: ['A.体现核心价值观', 'B.顺应国际潮流', 'C.保障事业稳定', 'D.维护主权安全'], answer: 'ACD' },
+            { type: '多选', chapter: '第九章', q: '习近平法治思想核心内容（）', options: ['A.党的领导是本质特征', 'B.坚持特色道路', 'C.依法治国基本方略', 'D.法律重在实施'], answer: 'BCD' },
+            { type: '多选', chapter: '第九章', q: '保障法律权威关键（）', options: ['A.立法民主', 'B.执法公正', 'C.解释准确', 'D.广泛宣传'], answer: 'ABC' },
+            { type: '多选', chapter: '第九章', q: '法治建设关键环节（）', options: ['A.立法实施统一', 'B.强化监督', 'C.群众立法', 'D.司法公平公开'], answer: 'ABD' },
+            { type: '多选', chapter: '第九章', q: '建设法治中国举措（）', options: ['A.完善法律体系', 'B.发展法治文化', 'C.公正司法', 'D.全民守法教育'], answer: 'ABCD' },
+            { type: '判断', chapter: '第九章', q: '公权力行使必须有明确法律依据。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第九章', q: '全面依法治国实质是以法治替代人治。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第九章', q: '全面依法治国总目标是建设社会主义法制国家。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '全面依法治国战略举措不含培育法治思维。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '全面依法治国核心是保证政府绝对权力。', options: ['正确', '错误'], answer: '错误' },
+            { type: '简答', chapter: '第九章', q: '为什么要全面推进依法治国？', options: null, answer: '①是实现国家治理体系和治理能力现代化的必然要求；②是维护社会公平正义、保障人民权益的基本方式；③有利于构建完备社会主义法治体系，树立法律权威；④为社会主义市场经济健康发展提供法治环境；⑤是党中央治国理政的基本方略，是新时代鲜明优势。' },
+            { type: '简答', chapter: '第九章', q: '全面推进依法治国的理由包括哪些方面？', options: null, answer: '①法治化保障党的领导，稳固长期执政根基；②维护国家法治统一与法律尊严；③推进国家治理现代化；④全方位保障人民合法权益；⑤夯实维护社会公平正义的制度基石。' },
+
+            // ---- 第十章 建设社会主义文化强国 ----
+            { type: '单选', chapter: '第十章', q: '文化自信是实现中华民族伟大复兴的强大（）。', options: ['A.思想武器', 'B.精神力量', 'C.精神动力', 'D.动力源泉'], answer: 'B' },
+            { type: '单选', chapter: '第十章', q: '坚持马克思主义在意识形态领域指导地位是坚持和加强党对宣传思想文化工作全面领导的（）。', options: ['A.内在体现', 'B.本质要求', 'C.根本要求', 'D.根本保障'], answer: 'B' },
+            { type: '单选', chapter: '第十章', q: '坚持以（）为指导，是当代中国哲学社会科学区别于其他哲学社会科学的根本标志。', options: ['A.马克思主义', 'B.马克思主义理论', 'C.马克思主义文化观', 'D.社会主义'], answer: 'A' },
+            { type: '单选', chapter: '第十章', q: '（）是新闻舆论工作的根本原则。', options: ['A.社会主义核心价值观', 'B.社会主义道路', 'C.党性原则', 'D.社会主义制度'], answer: 'C' },
+            { type: '单选', chapter: '第十章', q: '（）是一个民族赖以维系的精神纽带，是一个国家共同的思想道德基础。', options: ['A.民族精神', 'B.民族文化', 'C.核心价值观', 'D.核心价值观体系'], answer: 'C' },
+            { type: '单选', chapter: '第十章', q: '中国共产党人在中国特色社会主义新时代铸就的伟大精神，不包括（）。', options: ['A.探月精神', 'B.抗疫精神', 'C.井冈山精神', 'D.新时代北斗精神'], answer: 'C' },
+            { type: '单选', chapter: '第十章', q: '社会主义核心价值观回答了我们要建设（）的国家。', options: ['A.富强民主文明和谐', 'B.自由平等公正法治', 'C.爱国敬业诚信友善', 'D.富强美丽和平'], answer: 'A' },
+            { type: '单选', chapter: '第十章', q: '（）是新形势下做好新闻舆论工作的关键。', options: ['A.管好用好互联网', 'B.坚持正确的政治方向', 'C.做大做强主流舆论阵地', 'D.依法加强网络空间治理'], answer: 'A' },
+            { type: '单选', chapter: '第十章', q: '中华优秀传统文化是中华民族的（）。', options: ['A.根和魂', 'B.源头', 'C.精华所在', 'D.智慧结晶'], answer: 'A' },
+            { type: '单选', chapter: '第十章', q: '推动社会文明程度不断提高，是建设（）的重大任务。', options: ['A.中华文化', 'B.中华文明', 'C.社会主要核心价值观体系', 'D.社会主义文化强国'], answer: 'D' },
+            { type: '单选', chapter: '第十章', q: '实施（）是不断提高全体人民道德素质的灵魂工程。', options: ['A.文化建设工程', 'B.非物质文化遗产建设工程', 'C.科教人才建设工程', 'D.公民道德建设工程'], answer: 'D' },
+            { type: '单选', chapter: '第十章', q: '中华文明的（）从根本上决定了中华民族必然走自己的路。', options: ['A.连续性', 'B.民族性', 'C.独特性', 'D.多样性'], answer: 'A' },
+            { type: '单选', chapter: '第十章', q: '中国共产党是中国先进文化的（）。', options: ['A.引领者和践行者', 'B.传承者和弘扬者', 'C.引领者和弘扬者', 'D.传承者和践行者'], answer: 'A' },
+            { type: '单选', chapter: '第十章', q: '保护好、传承好文化遗产，要坚持把（）放在第一位。', options: ['A.传承', 'B.保护', 'C.创造', 'D.创新'], answer: 'B' },
+            { type: '单选', chapter: '第十章', q: '讲好中国故事、传播好中国声音，根本在于（）。', options: ['A.以理服人', 'B.以情动人', 'C.传播理念', 'D.以我为主'], answer: 'C' },
+            { type: '多选', chapter: '第十章', q: '文化自信是（）的自信', options: ['A.更基础', 'B.更广泛', 'C.更深厚', 'D.更坚实'], answer: 'ABC' },
+            { type: '多选', chapter: '第十章', q: '互联网是意识形态斗争的（）', options: ['A.主阵地', 'B.主战场', 'C.最前沿', 'D.最远端'], answer: 'ABC' },
+            { type: '多选', chapter: '第十章', q: '坚持中国特色社会主义文化发展道路（）', options: ['A.坚持举旗帜、聚民心、育新人、兴文化、展形象', 'B.坚持“二为”方针“双百”方针', 'C.激发全民族文化创新创造活力', 'D.坚持“走出去”“引进来”'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十章', q: '只有推动文化繁荣兴盛才能实现的目标', options: ['A.充分发挥文化在价值塑造、共识凝聚方面的重要作用', 'B.中华民族迎来实现伟大复兴的光明前景', 'C.为全面推进中华民族伟大复习提供更为主动、更为强大的精神力量', 'D.中华民族独立自强'], answer: 'AC' },
+            { type: '多选', chapter: '第十章', q: '关于革命文化、社会主义先进文化，下面说法错误的是（）', options: ['A.它们以马克思主义为指导', 'B.是坚定文化自信的深厚基础', 'C.是中国共产党在伟大工程中孕育的', 'D.与中华优秀传统文化一脉相承'], answer: 'BC' },
+            { type: '多选', chapter: '第十章', q: '全面建设社会主义现代化国家，我们应（）', options: ['A.坚持中国特色社会主义文化道路', 'B.建设社会主义文化强国', 'C.发展社会主义文化', 'D.激发全民族文化创新创造活力'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十章', q: '下面属于“兴文化”的是（）', options: ['A.推动中华优秀传统文化创造性转化、创新性发展', 'B.继承革命文化', 'C.发展社会主义先进文化', 'D.培养和践行社会主义核心价值观'], answer: 'ABC' },
+            { type: '多选', chapter: '第十章', q: '新的时代条件下，党的新闻舆论工作的职责和使命是（）', options: ['A.高举旗帜、引领导向，围绕中心、服务大局', 'B.政府管理、企业履责，社会监督、网民自律', 'C.团结人民、鼓舞士气，成风华人、凝心聚力', 'D.澄清谬误、明辨是非，联结中外、沟通世界'], answer: 'ACD' },
+            { type: '多选', chapter: '第十章', q: '关于新时代坚持马克思主义指导地位，错误的说法是（）', options: ['A.坚持走中国式现代化发展道路', 'B.必须以经济建设为中心', 'C.全面落实意识形态工作责任制', 'D.坚持以立为本、立破并举，提高政治自觉'], answer: 'AB' },
+            { type: '多选', chapter: '第十章', q: '新形势下，如何管好用好互联网（）', options: ['A.推动互联网这个最大变化变成事业发展的最大增量', 'B.坚持依法治网、依法办网、依法上网', 'C.共建网上美好家园', 'D.提高网络综合治理能力，推动形成良好网络生态'], answer: 'ABCD' },
+            { type: '判断', chapter: '第十章', q: '建设社会主义文化强国，只要继承革命文化、发展先进文化即可。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第十章', q: '建设社会主义文化强国关键在于坚定文化自信。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第十章', q: '推动高质量发展，文化是重要支点。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第十章', q: '决定社会主义文化事业前途命运的关键是传承中华文化。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第十章', q: '意识形态关乎旗帜、道路、国家政治安全，决定文化前进方向。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第十章', q: '社会主义核心价值观是全体人民共同价值追求。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第十章', q: '中国社会主义文艺不能继承传统文艺。', options: ['正确', '错误'], answer: '错误' },
+            { type: '简答', chapter: '第十章', q: '如何铸就社会主义文化新辉煌？', options: null, answer: '（1）坚守中华文化立场；（2）传承发展中华优秀传统文化，坚持创造性转化、创新性发展；（3）繁荣发展文化事业和文化产业；（4）不断提升国家文化软实力和中华文化影响力。' },
+            { type: '简答', chapter: '第十章', q: '社会主义核心价值观如何引领文化建设？', options: null, answer: '核心价值观是维系民族、凝聚国家的精神纽带。一是广泛践行社会主义核心价值观；二是弘扬以伟大建党精神为源头的中国共产党人精神谱系；三是持续提高全社会文明程度。' },
+
+            // ---- 第十一章 加强以民生为重点的社会建设 ----
+            { type: '单选', chapter: '第十一章', q: '（）是坚持立党为公、执政为民的本质要求。', options: ['A.反腐败', 'B.艰苦奋斗', 'C.深化改革', 'D.增进民生福祉'], answer: 'D' },
+            { type: '单选', chapter: '第十一章', q: '（）年是全面建成小康社会、打赢脱贫攻坚战收官之年。', options: ['A.2019', 'B.2020', 'C.2021', 'D.2022'], answer: 'B' },
+            { type: '单选', chapter: '第十一章', q: '疫情防控坚持人民至上（）。', options: ['A.生命至上', 'B.健康至上', 'C.利益至上', 'D.安全至上'], answer: 'A' },
+            { type: '单选', chapter: '第十一章', q: '常态化防控短期重点是（）。', options: ['A.全面建成小康社会', 'B.稳需求，固经济', 'C.扩大生产', 'D.推动国际贸易'], answer: 'B' },
+            { type: '单选', chapter: '第十一章', q: '下列不属于就业扶贫解决方式的是（）。', options: ['A.以工代贩', 'B.以奖代补', 'C.劳务雇佣', 'D.劳务补助'], answer: 'C' },
+            { type: '单选', chapter: '第十一章', q: '十四五时期基本（）全国统筹。', options: ['A.养老保险', 'B.医疗保险', 'C.失业保险', 'D.工伤保险'], answer: 'A' },
+            { type: '单选', chapter: '第十一章', q: '离开（）谈改善民生是无源之水。', options: ['A.经济发展', 'B.政治文明', 'C.文化繁荣', 'D.社会和谐'], answer: 'A' },
+            { type: '单选', chapter: '第十一章', q: '人民对美好生活需要包含（）①高质量物质文化②广泛民主③公平正义④优美环境', options: ['A.①②③', 'B.②③④', 'C.①②④', 'D.①②③④'], answer: 'D' },
+            { type: '单选', chapter: '第十一章', q: '扎实推动共同富裕，增强人民（）。', options: ['A.获得感、满足感、安定感', 'B.获得感、幸福感、安全感', 'C.得到感、满足感、安定感', 'D.得到感、幸福感、安定感'], answer: 'B' },
+            { type: '单选', chapter: '第十一章', q: '解决民生总钥匙是（）。', options: ['A.教育', 'B.发展', 'C.经济', 'D.政治'], answer: 'B' },
+            { type: '单选', chapter: '第十一章', q: '（）是人民幸福之基、社会和谐之本。', options: ['A.民生', 'B.教育', 'C.经济', 'D.就业'], answer: 'A' },
+            { type: '单选', chapter: '第十一章', q: '加强和创新社会治理关键在（）。', options: ['A.体制创新', 'B.文化创新', 'C.制度创新', 'D.理论创新'], answer: 'A' },
+            { type: '单选', chapter: '第十一章', q: '最基本的民生是（）。', options: ['A.收入分配', 'B.就业', 'C.社会保障', 'D.人民健康'], answer: 'B' },
+            { type: '单选', chapter: '第十一章', q: '完善社会治理保障是（）。', options: ['A.理念', 'B.方式方法', 'C.制度', 'D.体制'], answer: 'C' },
+            { type: '单选', chapter: '第十一章', q: '（）是民生之源，共享成果最直接方式。', options: ['A.人民健康', 'B.社会保障', 'C.就业', 'D.收入分配'], answer: 'D' },
+            { type: '多选', chapter: '第十一章', q: '增进民生福祉要（）', options: ['A.完善分配制度', 'B.实施就业优先战略', 'C.健全社会保障体系', 'D.推进健康中国建设'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十一章', q: '解决群众急难愁盼有利于（）', options: ['A.满足美好生活需要', 'B.提升三感', 'C.补齐短板促进公平', 'D.实现同步同等富裕'], answer: 'ABC' },
+            { type: '多选', chapter: '第十一章', q: '我们要始终（），把向往变为现实', options: ['A.与人民风雨同舟', 'B.与人民心心相印', 'C.想人民之所想', 'D.行人民之所嘱'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十一章', q: '两不愁三保障中三保障是（）', options: ['A.义务教育', 'B.基本医疗', 'C.住房安全', 'D.学前教育'], answer: 'ABC' },
+            { type: '多选', chapter: '第十一章', q: '健全（）结合城乡基层治理体系', options: ['A.自治', 'B.法治', 'C.德治', 'D.乡村共治'], answer: 'ABC' },
+            { type: '多选', chapter: '第十一章', q: '保障民生坚持（）', options: ['A.兜底线', 'B.保基本', 'C.补短板', 'D.强弱项'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十一章', q: '民生重点领域包括收入分配、就业、（）医疗住房', options: ['A.教育', 'B.社会保障', 'C.文化', 'D.养老'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十一章', q: '社会治理现代化结构、方式、过程分别（）', options: ['A.合理化', 'B.科学化', 'C.民主化', 'D.现代化'], answer: 'ABC' },
+            { type: '多选', chapter: '第十一章', q: '保障改善民生思路（）', options: ['A.坚持底线', 'B.突出重点', 'C.完善制度', 'D.引导预期'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十一章', q: '新时代社会治理坚持（）', options: ['A.系统治理', 'B.依法治理', 'C.综合治理', 'D.源头治理'], answer: 'ABCD' },
+            { type: '判断', chapter: '第十一章', q: '社会建设重点是改善民生、创新社会治理。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第十一章', q: '民生是群众最直接现实利益。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第十一章', q: '保障民生只要尽力，不用量力。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第十一章', q: '社会治理共同体：人人有责、人人尽责、人人享有。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第十一章', q: '保障改善民生没有终点，只有连续起点。', options: ['正确', '错误'], answer: '正确' },
+            { type: '简答', chapter: '第十一章', q: '为什么说民生是最大的政治？', options: null, answer: '（1）民生事关人民幸福，贴近百姓切身利益；（2）民生连着民心，民生稳则人心稳、社会稳；（3）江山就是人民，守江山守民心，关乎党和国家兴衰；（4）抓民生就是抓发展，民生是经济工作指南针。' },
+            { type: '简答', chapter: '第十一章', q: '实施就业优先战略有哪些举措？', options: null, answer: '1.强化就业优先政策；2.健全就业公共服务体系；3.统筹城乡就业政策体系；4.健全终身职业技能培训制度；5.完善创业带动就业保障制度；6.健全劳动法律法规。' },
+
+            // ---- 第十二章 建设社会主义生态文明 ----
+            { type: '单选', chapter: '第十二章', q: '生态文明是（）发展到一定阶段产物', options: ['A.原始文明', 'B.农业文明', 'C.农耕文明', 'D.工业文明'], answer: 'D' },
+            { type: '单选', chapter: '第十二章', q: '中国式现代化是人与自然（）现代化', options: ['A.和谐相处', 'B.平等和谐', 'C.和谐共生', 'D.和谐发展'], answer: 'C' },
+            { type: '单选', chapter: '第十二章', q: '人类对（）伤害终将伤及人类自身', options: ['A.世界', 'B.大自然', 'C.环境', 'D.生态'], answer: 'B' },
+            { type: '单选', chapter: '第十二章', q: '（）持续提供劳动材料，兼顾金山银山', options: ['A.绿树青山', 'B.良好环境', 'C.绿色资源', 'D.绿色技术'], answer: 'A' },
+            { type: '单选', chapter: '第十二章', q: '二十大提出加快发展（）转型', options: ['A.生态', 'B.环保', 'C.绿色', 'D.技术'], answer: 'C' },
+            { type: '单选', chapter: '第十二章', q: '实施（）一体化生态保护修复', options: ['A.山水林田湖草', 'B.绿色生产', 'C.生态经济', 'D.环境保护'], answer: 'A' },
+            { type: '单选', chapter: '第十二章', q: '二十大提出全面实行排污许可制，健全现代环境治理体系出自哪一选项', options: ['A.改革监管体制', 'B.全面实行排污许可制，健全现代环境治理体系', 'C.健全国土空间制度', 'D.完善主体功能区'], answer: 'B' },
+            { type: '单选', chapter: '第十二章', q: '生态兴则（）兴，生态衰则（）衰', options: ['A.环境', 'B.文明', 'C.国家', 'D.民族'], answer: 'B' },
+            { type: '单选', chapter: '第十二章', q: '环境污染降低人民（）感', options: ['A.体验', 'B.获得', 'C.幸福', 'D.安全'], answer: 'C' },
+            { type: '单选', chapter: '第十二章', q: '生态环境是重大政治、重大（）问题', options: ['A.经济', 'B.社会', 'C.安全', 'D.使命'], answer: 'B' },
+            { type: '单选', chapter: '第十二章', q: '提供更多优质（）产品满足群众需求', options: ['A.生态', 'B.文化', 'C.物质', 'D.精神'], answer: 'A' },
+            { type: '单选', chapter: '第十二章', q: '中国式现代化是人与自然和谐（）', options: ['A.相处', 'B.融合', 'C.共生', 'D.相生'], answer: 'C' },
+            { type: '单选', chapter: '第十二章', q: '绿水青山、金山银山关键在（）', options: ['A.发展', 'B.技术', 'C.生态', 'D.人'], answer: 'D' },
+            { type: '单选', chapter: '第十二章', q: '谁愿意到（）投资生活', options: ['A.绿水青山', 'B.青山绿水', 'C.美好环境', 'D.良好生态'], answer: 'A' },
+            { type: '单选', chapter: '第十二章', q: '绿水青山是自然、社会、（）财富', options: ['A.物质', 'B.精神', 'C.经济', 'D.文化'], answer: 'C' },
+            { type: '多选', chapter: '第十二章', q: '十八大以来形成生态文明（）', options: ['A.新方法', 'B.新理念', 'C.新战略', 'D.新思想'], answer: 'BCD' },
+            { type: '多选', chapter: '第十二章', q: '提升生态系统（）', options: ['A.多样性', 'B.系统性', 'C.多元性', 'D.持续性'], answer: 'ABD' },
+            { type: '多选', chapter: '第十二章', q: '我国生态文明遵循（），目标是人与自然和谐共生现代化', options: ['A.生态规律', 'B.自然规律', 'C.文明新形态', 'D.生态新目标'], answer: 'AC' },
+            { type: '多选', chapter: '第十二章', q: '两山理念阐明（）关系', options: ['A.经济发展', 'B.高质量发展', 'C.生态文明', 'D.生态环境保护'], answer: 'AD' },
+            { type: '多选', chapter: '第十二章', q: '人民需求从求生存到（），盼温饱到（）', options: ['A.求发展', 'B.求生态', 'C.盼环保', 'D.盼小康'], answer: 'BC' },
+            { type: '多选', chapter: '第十二章', q: '绿色生态是（）', options: ['A.最大财富', 'B.最大优势', 'C.最大目标', 'D.最大品牌'], answer: 'ABD' },
+            { type: '多选', chapter: '第十二章', q: '全方位、（）、（）加强生态环保', options: ['A.全领域', 'B.全地域', 'C.全过程', 'D.全链条'], answer: 'ACD' },
+            { type: '多选', chapter: '第十二章', q: '污染防治推动（）发展', options: ['A.绿色', 'B.循环', 'C.生态', 'D.低碳'], answer: 'ABD' },
+            { type: '多选', chapter: '第十二章', q: '每个人是生态环境（）', options: ['A.保护者', 'B.建设者', 'C.受益者', 'D.创造者'], answer: 'ABC' },
+            { type: '多选', chapter: '第十二章', q: '用最严格（）最严密（）保护生态', options: ['A.规范', 'B.制度', 'C.法治', 'D.纪律'], answer: 'BC' },
+            { type: '判断', chapter: '第十二章', q: '生态兴则文明兴，生态衰则文明衰。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第十二章', q: '生态文明是人类文化进步重大成果。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第十二章', q: '我国是全球最大能源消费国。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第十二章', q: '不扭转生态恶化将付出沉重代价。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第十二章', q: '全球要构建人与社会生命共同体。', options: ['正确', '错误'], answer: '错误' },
+            { type: '简答', chapter: '第十二章', q: '简述习近平生态文明思想的基本内容。', options: null, answer: '集中体现为十个坚持：坚持党对生态文明建设的全面领导；坚持生态兴则文明兴；坚持人与自然和谐共生；坚持绿水青山就是金山银山；坚持良好生态环境是最普惠的民生福祉；坚持绿色发展是发展观深刻革命；坚持统筹山水林田湖草沙系统治理；坚持用最严格制度最严密法治保护生态环境；坚持全球环境治理合作；坚持建设美丽中国全民行动。' },
+            { type: '简答', chapter: '第十二章', q: '简答我国为什么要建设生态文明。', options: null, answer: '1.关乎中华民族永续发展根本大计；2.顺应人类文明发展历史进程；3.破解我国经济社会发展生态短板；4.满足人民优美生态环境新需求；5.主动应对全球生态环境挑战。' },
+
+            // ---- 第十三章 维护和塑造国家安全 ----
+            { type: '单选', chapter: '第十三章', q: '（）是保障国家安全治本之策', options: ['A.增加经费投入', 'B.健全国家安全体系、加强国家安全制度建设', 'C.增强维护国家安全能力', 'D.建设更高水平平安中国'], answer: 'B' },
+            { type: '单选', chapter: '第十三章', q: '（）是人民幸福安康基本要求、安邦定国基石', options: ['A.国家富强', 'B.人民富裕', 'C.社会稳定', 'D.国家安全'], answer: 'D' },
+            { type: '单选', chapter: '第十三章', q: '（）是国家安全准则', options: ['A.政治安全', 'B.国家利益至上', 'C.人民安全', 'D.国际安全'], answer: 'B' },
+            { type: '单选', chapter: '第十三章', q: '国家安全工作归根结底保障（）', options: ['A.世界和平', 'B.国家稳定', 'C.人民利益', 'D.社会治安'], answer: 'C' },
+            { type: '单选', chapter: '第十三章', q: '全民国家安全教育日是每年（）', options: ['A.3月5日', 'B.4月15日', 'C.5月15日', 'D.6月5日'], answer: 'B' },
+            { type: '单选', chapter: '第十三章', q: '总体国家安全观以（）为宗旨', options: ['A.经济安全', 'B.军事安全', 'C.政治安全', 'D.人民安全'], answer: 'D' },
+            { type: '单选', chapter: '第十三章', q: '政治安全核心是政权、制度安全，根本维护（）', options: ['A.经济安全', 'B.军事安全', 'C.党的领导和中国特色社会主义制度', 'D.人民安全'], answer: 'C' },
+            { type: '单选', chapter: '第十三章', q: '（）是群众安全感晴雨表', options: ['A.经济安全', 'B.军事安全', 'C.政治安全', 'D.社会安全'], answer: 'D' },
+            { type: '单选', chapter: '第十三章', q: '应对安全形势战略选择是构建（）', options: ['A.稳定发展', 'B.新发展格局', 'C.新安全格局', 'D.强大军队'], answer: 'C' },
+            { type: '单选', chapter: '第十三章', q: '维护政权安全核心是巩固（）', options: ['A.强大军队', 'B.马克思主义指导', 'C.党的领导长期执政地位', 'D.人民民主专政'], answer: 'C' },
+            { type: '多选', chapter: '第十三章', q: '政治安全首要位置维护（）', options: ['A.制度安全', 'B.经济安全', 'C.政权安全', 'D.能源安全'], answer: 'AC' },
+            { type: '多选', chapter: '第十三章', q: '总体国家安全观统筹（）', options: ['A.发展和安全', 'B.开放和安全', 'C.传统与非传统安全', 'D.自身与共同安全', 'E.维护和塑造国家安全'], answer: 'ABCDE' },
+            { type: '多选', chapter: '第十三章', q: '风险防范机制包含（）', options: ['A.风险研判机制', 'B.决策风险评估机制', 'C.风险防控协同机制', 'D.风险防控责任机制'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十三章', q: '开放安全要增强（）', options: ['A.经济发展能力', 'B.自身竞争能力', 'C.开放监管能力', 'D.风险防控能力'], answer: 'BCD' },
+            { type: '多选', chapter: '第十三章', q: '创新协调绿色开放共享前提是（）', options: ['A.国家安全', 'B.经济飞跃', 'C.文明发展', 'D.社会稳定'], answer: 'AD' },
+            { type: '多选', chapter: '第十三章', q: '外部安全形势复杂体现在（）', options: ['A.全球格局变迁', 'B.全球问题突出', 'C.地区冲突多发', 'D.时代主题承压'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十三章', q: '总体国家安全观要求（）', options: ['A.系统思维贯穿各领域', 'B.覆盖党和国家全部工作', 'C.党政军民协同发力', 'D.全维度应对风险'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十三章', q: '政治安全涵盖国家（）稳固', options: ['A.主权', 'B.政权', 'C.制度', 'D.意识形态'], answer: 'ABCD' },
+            { type: '判断', chapter: '第十三章', q: '发展安全一体两翼、驱动双轮，发展是基础，安全是保障。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第十三章', q: '政治安全是立国之基。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第十三章', q: '和平环境是国家安全根本保障。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第十三章', q: '五大发展理念前提是国家安全、社会稳定。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第十三章', q: '中国是世界最有安全感国家。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第十三章', q: '没有网络安全就没有国家安全。', options: ['正确', '错误'], answer: '正确' },
+
+            // ---- 第十四章 建设巩固国防和强大人民军队 ----
+            { type: '单选', chapter: '第十四章', q: '党新时代强军目标在哪次大会提出', options: ['A.2012军委扩大会议', 'B.党的十九大', 'C.十二届人大一次会议', 'D.党的二十大'], answer: 'B' },
+            { type: '单选', chapter: '第十四章', q: '中国武装力量是（）', options: ['A.陆海空军火箭军', 'B.解放军+武警', 'C.解放军、武警、民兵', 'D.解放军+民兵'], answer: 'C' },
+            { type: '单选', chapter: '第十四章', q: '关于新时代强军目标说法正确', options: ['A.2035全面建成一流军队', 'B.本世纪中叶基本现代化', 'C.2020全面机械化', 'D.建设听党指挥能打胜仗作风优良世界一流军队'], answer: 'D' },
+            { type: '单选', chapter: '第十四章', q: '党对军队绝对领导是（）领导', options: ['A.独立', 'B.直接', 'C.全面', 'D.独立、直接、全面'], answer: 'D' },
+            { type: '单选', chapter: '第十四章', q: '习近平强军思想回答建设什么样强大人民军队、怎样建设强大人民军队', options: ['A.特色社会主义', 'B.现代化强国', 'C.长期执政党', 'D.强大人民军队'], answer: 'D' },
+            { type: '单选', chapter: '第十四章', q: '建军之本强军之魂是（）', options: ['A.政治工作', 'B.党对军队绝对领导', 'C.练兵备战', 'D.先进科技'], answer: 'B' },
+            { type: '单选', chapter: '第十四章', q: '军队唯一根本标准（）', options: ['A.政治建军', 'B.军事改革', 'C.战斗力', 'D.军事创新'], answer: 'C' },
+            { type: '单选', chapter: '第十四章', q: '民族复兴根基是（）', options: ['A.经济发展', 'B.国家安全', 'C.文化教育', 'D.依法治国'], answer: 'B' },
+            { type: '单选', chapter: '第十四章', q: '强军目标核心是（）', options: ['A.听党指挥', 'B.能打胜仗', 'C.作风优良', 'D.建成一流军队'], answer: 'B' },
+            { type: '单选', chapter: '第十四章', q: '人民军队不断胜利根本靠（）', options: ['A.不怕苦', 'B.党的坚强领导', 'C.改革开放', 'D.先进科技'], answer: 'B' },
+            { type: '单选', chapter: '第十四章', q: '人民军队鲜明政治优势（）', options: ['A.能打胜仗', 'B.军民情谊', 'C.听党指挥', 'D.作风优良'], answer: 'D' },
+            { type: '单选', chapter: '第十四章', q: '新时代革命军人：有灵魂、（）、有血性、有品德', options: ['A.不怕苦', 'B.有本事', 'C.淡泊名利', 'D.崇尚光荣'], answer: 'B' },
+            { type: '单选', chapter: '第十四章', q: '2035（）国防军队现代化；本世纪中叶（）世界一流军队', options: ['A.全面实现;基本建成', 'B.全面实现;全面建成', 'C.基本实现;基本建成', 'D.基本实现;全面建成'], answer: 'D' },
+            { type: '单选', chapter: '第十四章', q: '一切工作向能打仗聚焦坚持（）标准', options: ['A.战斗力', 'B.斗争力', 'C.战争力', 'D.硬实力'], answer: 'A' },
+            { type: '单选', chapter: '第十四章', q: '（）决定军队建设政治方向', options: ['A.军民融合', 'B.能打胜仗', 'C.听党指挥', 'D.作风优良'], answer: 'C' },
+            { type: '多选', chapter: '第十四章', q: '开创国防军队现代化推进（）', options: ['A.政治建军', 'B.改革强军', 'C.科技强军', 'D.人才强军', 'E.依法治军'], answer: 'ABCDE' },
+            { type: '多选', chapter: '第十四章', q: '新时代人民军队使命任务（）', options: ['A.巩固党的领导制度战略支撑', 'B.捍卫主权统一领土完整支撑', 'C.维护海外利益支撑', 'D.促进世界和平支撑'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十四章', q: '强军目标内涵（）', options: ['A.听党指挥是灵魂', 'B.能打胜仗是核心', 'C.作风优良是保证', 'D.三者高度统一'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十四章', q: '新时代强军目标建设（）人民军队', options: ['A.听党指挥', 'B.能打胜仗', 'C.作风优良', 'D.敢于创新'], answer: 'ABC' },
+            { type: '多选', chapter: '第十四章', q: '2035现代化四项现代化（）', options: ['A.军事理论', 'B.军队组织形态', 'C.军事人员', 'D.武器装备'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十四章', q: '锻造四铁过硬部队（）', options: ['A.铁一般信仰', 'B.铁一般信念', 'C.铁一般纪律', 'D.铁一般担当'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十四章', q: '深化国防军队改革总原则军委管总、战区主战、军种主建，配套改革（）', options: ['A.领导指挥体制', 'B.规模力量编成', 'C.党建制度', 'D.政策制度', 'E.管理体系'], answer: 'ABCDE' },
+            { type: '多选', chapter: '第十四章', q: '提升战斗力举措（）', options: ['A.树立战斗队思想', 'B.精力向打仗聚焦', 'C.破除和平积弊', 'D.以战斗力检验工作'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十四章', q: '公民国防义务（）', options: ['A.依法服兵役', 'B.履行国防勤务', 'C.接受国防教育', 'D.捐钱献物'], answer: 'ABC' },
+            { type: '多选', chapter: '第十四章', q: '军队整治四风（）', options: ['A.形式主义', 'B.官僚主义', 'C.享乐主义', 'D.奢靡之风'], answer: 'ABCD' },
+            { type: '判断', chapter: '第十四章', q: '军政军民团结是富国强军统一政治保障。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第十四章', q: '新时代强军目标是建设听党指挥能打胜仗作风优良世界一流军队。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第十四章', q: '本世纪中叶基本实现国防军队现代化。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第十四章', q: '改革是军队发展制胜关键一招。', options: ['正确', '错误'], answer: '正确' },
+
+            // ---- 第十五章 坚持“一国两制”和推进祖国完全统一 ----
+            { type: '单选', chapter: '第十五章', q: '一国两制最早针对（）提出', options: ['A.香港', 'B.台湾', 'C.澳门', 'D.国家统一'], answer: 'B' },
+            { type: '单选', chapter: '第十五章', q: '我国是（）国家，中央全面管治港澳', options: ['A.单一制', 'B.复合制', 'C.邦联制', 'D.联邦制'], answer: 'A' },
+            { type: '单选', chapter: '第十五章', q: '中国特色社会主义最本质特征（）', options: ['A.以人民为中心', 'B.共同富裕', 'C.发展民主', 'D.党的领导'], answer: 'D' },
+            { type: '单选', chapter: '第十五章', q: '依法治港治澳是（）应有之义', options: ['A.爱国爱港爱澳', 'B.全面依法治国', 'C.维护主权', 'D.港澳长治久安'], answer: 'B' },
+            { type: '单选', chapter: '第十五章', q: '2020港区国安法筑牢香港安全屏障', options: ['A.基本法', 'B.特首产生办法', 'C.港区国安法', 'D.全国性法律实施办法'], answer: 'C' },
+            { type: '单选', chapter: '第十五章', q: '（）是高度自治前提基础', options: ['A.全面管辖权', 'B.地方管理权', 'C.行政管辖权', 'D.全面管治权'], answer: 'D' },
+            { type: '单选', chapter: '第十五章', q: '加强港澳青少年国情宪法基本法中华文化教育', options: ['A.国情教育', 'B.四史教育', 'C.爱国主义教育', 'D.思政教育'], answer: 'A' },
+            { type: '单选', chapter: '第十五章', q: '行政主导体制核心是（）', options: ['A.行政长官', 'B.特区政府', 'C.司法制度', 'D.法律体系'], answer: 'A' },
+            { type: '单选', chapter: '第十五章', q: '粤港澳大湾区成为（）引领地', options: ['A.高质量发展', 'B.中国式现代化', 'C.转型升级', 'D.实体经济'], answer: 'B' },
+            { type: '单选', chapter: '第十五章', q: '港澳传播（）讲中国故事', options: ['A.传统文化', 'B.历史文化', 'C.中华优秀文化', 'D.本土文化'], answer: 'C' },
+            { type: '单选', chapter: '第十五章', q: '两岸关系政治基础（）', options: ['A.三通', 'B.人文交流', 'C.协商对话', 'D.一个中国原则'], answer: 'D' },
+            { type: '单选', chapter: '第十五章', q: '统一国家内主体实行（），港澳资本主义', options: ['A.现代化', 'B.军事制度', 'C.社会主义制度', 'D.资本主义制度'], answer: 'C' },
+            { type: '单选', chapter: '第十五章', q: '推进统一政治基础是一个中国和（）', options: ['A.九二共识', 'B.中央对台领导', 'C.大陆发展', 'D.融合发展'], answer: 'A' },
+            { type: '单选', chapter: '第十五章', q: '新时代对台方略成熟标志是国家统一理论', options: ['A.统一理论', 'B.对台方针', 'C.国家统一理论', 'D.总体方略'], answer: 'C' },
+            { type: '单选', chapter: '第十五章', q: '解决台湾最大底气是（）伟大成就', options: ['A.道路', 'B.中国特色社会主义事业', 'C.五位一体', 'D.四个全面'], answer: 'B' },
+            { type: '多选', chapter: '第十五章', q: '全面准确贯彻（）（）（）高度自治', options: ['A.一国两制', 'B.港人治港', 'C.澳人治澳', 'D.两岸融合'], answer: 'ACD' },
+            { type: '多选', chapter: '第十五章', q: '一国两制体现民族（）', options: ['A.追求统一', 'B.爱好和平', 'C.尊重差异', 'D.反对分裂'], answer: 'ACD' },
+            { type: '多选', chapter: '第十五章', q: '高度自治权包含行政管理、立法、（）', options: ['A.属地管辖', 'B.独立司法权', 'C.终审权', 'D.外交权'], answer: 'ABC' },
+            { type: '多选', chapter: '第十五章', q: '一国两制依靠（）落地', options: ['A.制度体系', 'B.制度安排', 'C.制度规则', 'D.制度建构'], answer: 'ABC' },
+            { type: '多选', chapter: '第十五章', q: '香港对接国家战略：十四五、大湾区、一带一路', options: ['A.十四五规划', 'B.大湾区建设', 'C.亚太合作', 'D.一带一路'], answer: 'ABD' },
+            { type: '多选', chapter: '第十五章', q: '健全香港国安（）和（）', options: ['A.法律制度', 'B.制度体系', 'C.执行机制', 'D.法律保障'], answer: 'AC' },
+            { type: '多选', chapter: '第十五章', q: '管治权掌握在爱国者：爱国者治港、爱国者治澳', options: ['A.爱国者治港', 'B.港人治港', 'C.爱国者治澳', 'D.澳人治澳'], answer: 'AC' },
+            { type: '多选', chapter: '第十五章', q: '内地最大外资来源、对外金融、最大转口地是香港', options: ['A.外资来源地', 'B.对外金融中心', 'C.对外投资目的地', 'D.外贸转口地'], answer: 'ABD' },
+            { type: '多选', chapter: '第十五章', q: '两岸和平发展道路利于（）', options: ['A.维护和平', 'B.共同发展', 'C.造福同胞', 'D.民族复兴'], answer: 'ABC' },
+            { type: '多选', chapter: '第十五章', q: '把握两岸关系（）（）掌握主动', options: ['A.主导权', 'B.自主权', 'C.决定权', 'D.主动权'], answer: 'AD' },
+            { type: '判断', chapter: '第十五章', q: '基本法脱离宪法独立宪制。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第十五章', q: '中央可监督纠正港澳自治违规行为。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第十五章', q: '十九大以来完善对台大政方针。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第十五章', q: '追求统一是中华民族主流价值观。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第十五章', q: '国家主权领土完整是不可逾越红线。', options: ['正确', '错误'], answer: '正确' },
+            { type: '简答', chapter: '第十五章', q: '如何准确把握“一国”和“两制”的关系?', options: null, answer: '1.一国两制完整体系，维护国家主权安全发展利益是最高原则；2.“一国”是前提基础，两制从属统一于一国之内；3.国家主体实行社会主义，港澳长期保持资本主义；4.一国根基越牢固，两制优势越充分彰显。' },
+            { type: '简答', chapter: '第十五章', q: '为什么说祖国完全统一一定要实现，也一定能够实现?', options: null, answer: '1.民族复兴大势所趋、民心所向，统一是历史正道，台独是历史逆流；2.中华文明突出统一性，统一是核心利益；3.台湾前途、同胞福祉系于民族复兴；4.大陆综合实力持续增强，反独促统力量坚实，外部干涉无法阻挡统一大势。' },
+
+            // ---- 第十六章 中国特色大国外交和推动构建人类命运共同体 ----
+            { type: '单选', chapter: '第十六章', q: '2013年3月莫斯科演讲提出命运共同体', options: ['A.2012.11', 'B.2013.3', 'C.2014.5', 'D.2015.10'], answer: 'B' },
+            { type: '单选', chapter: '第十六章', q: '（）是新时代对外工作根本遵循', options: ['A.外交理念', 'B.外交理论', 'C.习近平外交思想', 'D.外交论述'], answer: 'C' },
+            { type: '单选', chapter: '第十六章', q: '（）和发展中国家群体性崛起改变全球格局', options: ['A.欠发达国家', 'B.新兴市场国家', 'C.后发国家', 'D.发达国家'], answer: 'B' },
+            { type: '单选', chapter: '第十六章', q: '（）为国际社会注入稳定力量', options: ['A.上合', 'B.亚太', 'C.77国集团', 'D.金砖国家'], answer: 'D' },
+            { type: '单选', chapter: '第十六章', q: '百年变局叠加，（）遭遇逆流', options: ['A.经济全球化', 'B.多极化', 'C.文化多元', 'D.信息化'], answer: 'A' },
+            { type: '单选', chapter: '第十六章', q: '全球四大赤字：和平、发展、安全、（）', options: ['A.财政赤字', 'B.民主赤字', 'C.治理赤字', 'D.管理赤字'], answer: 'C' },
+            { type: '单选', chapter: '第十六章', q: '各国携手打造（）', options: ['A.人类命运共同体', 'B.世界共同体', 'C.全球共同体', 'D.政治共同体'], answer: 'A' },
+            { type: '单选', chapter: '第十六章', q: '构建人类命运共同体回答（）', options: ['A.发展之问', 'B.治理之问', 'C.和平之问', 'D.时代之问'], answer: 'D' },
+            { type: '单选', chapter: '第十六章', q: '（）为全球安全提供中国方案', options: ['A.全球安全倡议', 'B.全球发展倡议', 'C.全球文明倡议', 'D.数据安全倡议'], answer: 'A' },
+            { type: '单选', chapter: '第十六章', q: '中国参与（）项联合国维和行动', options: ['A.25', 'B.20', 'C.15', 'D.10'], answer: 'A' },
+            { type: '单选', chapter: '第十六章', q: '各国第一要务是（）', options: ['A.改革', 'B.发展', 'C.开放', 'D.变革'], answer: 'B' },
+            { type: '单选', chapter: '第十六章', q: '处理工业文明矛盾目标是人与自然和谐', options: ['A.物质文明', 'B.工业文明', 'C.信息文明', 'D.农业文明'], answer: 'B' },
+            { type: '单选', chapter: '第十六章', q: '一带一路秉持（）', options: ['A.共商共建共享', 'B.共建共治', 'C.和平包容', 'D.互学互利'], answer: 'A' },
+            { type: '单选', chapter: '第十六章', q: '推进（）改革完善全球治理', options: ['A.全球治理体系', 'B.国际秩序', 'C.政治秩序', 'D.经济秩序'], answer: 'A' },
+            { type: '单选', chapter: '第十六章', q: '我国同各国发展关系基于（）', options: ['A.和平共处五项原则', 'B.独立自主', 'C.团结发展中国家', 'D.维护和平'], answer: 'A' },
+            { type: '多选', chapter: '第十六章', q: '全人类共同价值：和平发展（）', options: ['A.公平', 'B.正义', 'C.民主', 'D.自由'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十六章', q: '新型国际关系摒弃零和，树立（）', options: ['A.双赢', 'B.多赢', 'C.共赢', 'D.零和博弈'], answer: 'ABC' },
+            { type: '多选', chapter: '第十六章', q: '中国走和平发展道路自信来自（）', options: ['A.中华文明底蕴', 'B.发展目标认知', 'C.世界大势把握', 'D.和平大局'], answer: 'ABC' },
+            { type: '多选', chapter: '第十六章', q: '中国参与多边机制（）', options: ['A.二十国集团', 'B.金砖', 'C.亚太经合', 'D.上合'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十六章', q: '走和平发展道路要求（）', options: ['A.时代抉择', 'B.回应国际关注', 'C.独立自主和平外交', 'D.以发展护和平、以和平促发展'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十六章', q: '人类命运共同体五大世界：持久和平、（）', options: ['A.普遍安全', 'B.共同繁荣', 'C.开放包容', 'D.清洁美丽'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十六章', q: '大国关系举措（）', options: ['A.大国协调良性互动', 'B.中俄协作', 'C.中美稳定发展', 'D.中欧四大伙伴'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十六章', q: '新型政党关系原则独立平等互不干涉（）', options: ['A.独立自主', 'B.自力更生', 'C.完全平等', 'D.互相尊重'], answer: 'ACD' },
+            { type: '多选', chapter: '第十六章', q: '金砖三轮驱动：经贸财金、政治安全、人文', options: ['A.经贸财金', 'B.政治安全', 'C.文明交流', 'D.人文交流'], answer: 'ABD' },
+            { type: '多选', chapter: '第十六章', q: '共同综合合作可持续安全观', options: ['A.共同', 'B.综合', 'C.合作', 'D.可持续'], answer: 'ABCD' },
+            { type: '判断', chapter: '第十六章', q: '文明有优劣、地域之分。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第十六章', q: '走和平发展道路是思想实践自觉统一。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第十六章', q: '一带一路不是构建人类命运共同体平台。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第十六章', q: '多边主义符合各国人民利益。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第十六章', q: '外交出发点落脚点是维护国家主权安全发展利益。', options: ['正确', '错误'], answer: '正确' },
+            { type: '简答', chapter: '第十六章', q: '如何理解人类命运共同体的内涵?', options: null, answer: '人类命运共同体指各国前途命运紧密相连，共建五大美好世界：1.持久和平：对话协商，结伴不结盟；2.普遍安全：共同综合合作可持续安全观；3.共同繁荣：普惠共赢经济全球化；4.开放包容：文明交流互鉴；5.清洁美丽：绿色低碳，共建地球家园。' },
+            { type: '简答', chapter: '第十六章', q: '全人类共同价值与普世价值的本质区别？', options: null, answer: '1.形成条件：共同价值立足各国共同诉求；西方普世价值源于资本主义单一历史；2.目标追求：共同价值包容多元制度；普世价值输出西式制度、主导世界；3.实现方式：共同价值平等协商合作；普世价值靠干涉、战争强制推行。' },
+
+            // ---- 第十七章 全面从严治党 ----
+            { type: '单选', chapter: '第十七章', q: '全面复兴关键在（）', options: ['A.人民', 'B.政府', 'C.党员', 'D.党'], answer: 'D' },
+            { type: '单选', chapter: '第十七章', q: '全面从严治党以（）为统领', options: ['A.政治建设', 'B.思想建设', 'C.组织建设', 'D.作风建设'], answer: 'A' },
+            { type: '单选', chapter: '第十七章', q: '党的根本性建设是（）', options: ['A.政治建设', 'B.思想建设', 'C.组织建设', 'D.作风建设'], answer: 'A' },
+            { type: '单选', chapter: '第十七章', q: '跳出历史周期率第二个答案（）', options: ['A.新发展理念', 'B.自我革命', 'C.自我完善', 'D.总体国家安全观'], answer: 'B' },
+            { type: '单选', chapter: '第十七章', q: '我党区别其他政党显著标志（）', options: ['A.勇于自我革命', 'B.勇于创新', 'C.勇于挑战', 'D.勇于突破'], answer: 'A' },
+            { type: '单选', chapter: '第十七章', q: '走好赶考路必由之路（）', options: ['A.自我革命', 'B.开拓创新', 'C.与时俱进', 'D.全面从严治党'], answer: 'D' },
+            { type: '单选', chapter: '第十七章', q: '凝心铸魂用（）', options: ['A.马理论', 'B.中特理论', 'C.习近平新时代中国特色社会主义思想', 'D.毛思想'], answer: 'C' },
+            { type: '单选', chapter: '第十七章', q: '党建主线：长期执政能力、先进性纯洁性建设', options: ['A.政治建设', 'B.理想信念', 'C.执政能力先进性纯洁性', 'D.调动积极性'], answer: 'A' },
+            { type: '单选', chapter: '第十七章', q: '党建着力点调动全党积极性主动性创造性', options: ['A.执政建设', 'B.理想信念', 'C.调动积极性主动性创造性', 'D.政治建设'], answer: 'D' },
+            { type: '单选', chapter: '第十七章', q: '党建根基坚定理想信念宗旨', options: ['A.政治建设', 'B.理想信念宗旨', 'C.执政能力', 'D.调动积极性'], answer: 'C' },
+            { type: '单选', chapter: '第十七章', q: '全面从严治党核心是（）', options: ['A.纪律建设', 'B.加强党的领导', 'C.作风建设', 'D.制度建设'], answer: 'B' },
+            { type: '单选', chapter: '第十七章', q: '（）关系人心向背、生死存亡', options: ['A.纪律', 'B.作风', 'C.领导', 'D.制度'], answer: 'B' },
+            { type: '单选', chapter: '第十七章', q: '执政党最大威胁是（）', options: ['A.作风不纯', 'B.腐败', 'C.纪律松弛', 'D.违纪'], answer: 'B' },
+            { type: '单选', chapter: '第十七章', q: '必须保持解决大党独有难题清醒坚定', options: ['A.大党独有难题', 'B.社会主义政党难题', 'C.马政党难题', 'D.中共独有难题'], answer: 'A' },
+            { type: '单选', chapter: '第十七章', q: '作风问题核心党群关系', options: ['A.无产阶级', 'B.人民群众', 'C.领导干部', 'D.工人阶级'], answer: 'B' },
+            { type: '多选', chapter: '第十七章', q: '四大考验：长期执政、（）', options: ['A.改革开放考验', 'B.市场经济考验', 'C.外部环境考验', 'D.管党治党考验'], answer: 'ABC' },
+            { type: '多选', chapter: '第十七章', q: '四大危险：精神懈怠、（）', options: ['A.能力不足危险', 'B.脱离群众危险', 'C.消极腐败危险', 'D.动力不足考验'], answer: 'ABC' },
+            { type: '多选', chapter: '第十七章', q: '从严治党着力点调动（）', options: ['A.积极性', 'B.主动性', 'C.创造性', 'D.自觉性'], answer: 'ABC' },
+            { type: '多选', chapter: '第十七章', q: '三个务必（）', options: ['A.不忘初心牢记使命', 'B.谦虚谨慎艰苦奋斗', 'C.贯彻群众路线', 'D.敢于斗争善于斗争'], answer: 'ABD' },
+            { type: '多选', chapter: '第十七章', q: '四风形式主义、（）', options: ['A.官僚主义', 'B.享乐主义', 'C.奢靡之风', 'D.利己主义'], answer: 'ABC' },
+            { type: '多选', chapter: '第十七章', q: '党的自我革命四个自我（）', options: ['A.自我净化', 'B.自我完善', 'C.自我革新', 'D.自我提高'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十七章', q: '干部五关：政治、权力、交往、生活、亲情', options: ['A.政治关', 'B.权力关', 'C.交往关', 'D.生活关'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十七章', q: '新时代好干部标准（）', options: ['A.信念坚定', 'B.为民服务', 'C.勤政务实', 'D.敢于担当', 'E.清正廉洁'], answer: 'ABCD' },
+            { type: '多选', chapter: '第十七章', q: '依规治党提升党建（）', options: ['A.科学化', 'B.制度化', 'C.程序化', 'D.规范化'], answer: 'ABD' },
+            { type: '多选', chapter: '第十七章', q: '一体推进三不腐（）', options: ['A.不敢腐', 'B.不能腐', 'C.不想腐', 'D.不该腐'], answer: 'ABC' },
+            { type: '判断', chapter: '第十七章', q: '政治建设是走好赶考路必由之路。', options: ['正确', '错误'], answer: '错误' },
+            { type: '判断', chapter: '第十七章', q: '选人用人德才兼备五湖四海任人唯贤。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第十七章', q: '全面从严治党一体推进不敢腐不能腐不想腐。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第十七章', q: '自我批评是我党显著标志之一。', options: ['正确', '错误'], answer: '正确' },
+            { type: '判断', chapter: '第十七章', q: '全面从严治党核心加强党的领导，基础全面，关键严，要害治。', options: ['正确', '错误'], answer: '正确' },
+            { type: '简答', chapter: '第十七章', q: '如何认识全面从严治党的重大意义', options: null, answer: '1.解决党内突出矛盾问题迫切需要；2.实现党的历史使命根本保证；3.提升党的战斗力必然要求；4.长期执政下党自我净化有效路径。' },
+            { type: '简答', chapter: '第十七章', q: '如何理解时刻保持解决大党独有难题的清醒和坚定', options: null, answer: '1.解决大党独有难题是新时代必须攻克的硬任务；2.破解难题是长期艰巨过程，必须保持持续定力；3.彰显百年大党永葆生机的精神状态。' },
+        ];
+
+        // --------------------------------------------------------------
+        // 渲染 & 交互逻辑 (多选严格匹配)
+        // --------------------------------------------------------------
+        let currentFilter = 'all';
+
+        // 标准化答案字符串 (去除空格, 转大写)
+        function normalizeAnswer(ans) {
+            if (!ans) return '';
+            return ans.trim().toUpperCase().replace(/\s+/g, '');
+        }
+
+        // 获取选项字母 (A, B, C, D, E)
+        function getOptionLetter(optText) {
+            return optText.charAt(0).toUpperCase();
+        }
+
+        // 判断某个选项是否在答案中 (用于高亮)
+        function isOptionInAnswer(optText, answer) {
+            const letter = getOptionLetter(optText);
+            const norm = normalizeAnswer(answer);
+            return norm.includes(letter);
+        }
+
+        // ---- 核心: 多选完全匹配 ----
+        function isMultiChoiceCorrect(selectedLetters, answer) {
+            const normAnswer = normalizeAnswer(answer);
+            if (!normAnswer) return false;
+            // 排序后比较字符串
+            const sortedSelected = selectedLetters.slice().sort().join('');
+            const sortedAnswer = normAnswer.split('').sort().join('');
+            return sortedSelected === sortedAnswer;
+        }
+
+        function renderQuestions(filter) {
+            const container = document.getElementById('questionList');
+            const filtered = filter === 'all' ? questionBank : questionBank.filter(item => item.type === filter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div style="padding:40px 0; text-align:center; color:#6f8aa8;">暂无该题型题目</div>`;
+                document.getElementById('totalCount').textContent = questionBank.length;
+                return;
+            }
+
+            let html = '';
+            filtered.forEach((item, idx) => {
+                const isEssay = item.type === '简答';
+                const isJudgment = item.type === '判断';
+                const isMulti = item.type === '多选';
+                const options = isJudgment ? ['正确', '错误'] : (item.options || []);
+                const answer = item.answer || '';
+
+                html += `<div class="question-card" data-index="${idx}">`;
+                html += `<div class="q-header">
+                        <span class="q-number">${idx + 1}.</span>
+                        <span class="q-type">${item.type}</span>
+                        <span class="q-chapter">${item.chapter || ''}</span>
+                    </div>`;
+                html += `<div class="q-text">${item.q}</div>`;
+
+                if (!isEssay) {
+                    html += `<div class="options" data-question-answer="${answer}" data-question-type="${item.type}">`;
+                    options.forEach((opt) => {
+                        const label = opt.charAt(0) + '.';
+                        html += `<div class="option-item" data-opt-label="${label}" data-opt-text="${opt}" data-opt-value="${opt}">
+                                <span class="opt-label">${label}</span>
+                                <span class="opt-text">${opt.substring(1).trim() || opt}</span>
+                            </div>`;
+                    });
+                    html += `</div>`;
+
+                    // 多选提示
+                    if (isMulti) {
+                        html += `<div class="multi-hint" id="multiHint-${idx}">已选 0 项</div>`;
+                    }
+
+                    // 确认区域
+                    html += `<div class="confirm-area">
+                            <button class="confirm-btn" data-idx="${idx}">✅ 确认选择</button>
+                            <span class="confirm-hint">${isMulti ? '请选择所有正确选项' : '请选择一个选项'}</span>
+                        </div>`;
+
+                    // 反馈区域
+                    html += `<div class="feedback-area hidden" id="fb-${idx}">
+                            <span class="fb-result"></span>
+                            <span class="fb-answer">✅ 正确答案：<strong>${answer}</strong></span>
+                        </div>`;
+                } else {
+                    // 简答
+                    html += `<button class="essay-toggle" onclick="toggleEssay('${idx}')">📖 查看参考答案</button>`;
+                    html += `<div class="essay-answer-box hidden" id="essay-${idx}">
+                            <span class="label">📝 参考答案：</span><br>${answer}
+                        </div>`;
+                }
+
+                html += `</div>`;
+            });
+
+            container.innerHTML = html;
+            document.getElementById('totalCount').textContent = questionBank.length;
+
+            // ---- 绑定事件 ----
+            container.querySelectorAll('.option-item').forEach(el => {
+                el.addEventListener('click', function (e) {
+                    const card = this.closest('.question-card');
+                    const idx = card.dataset.index;
+                    const optionsWrapper = card.querySelector('.options');
+                    const type = optionsWrapper.dataset.questionType || '';
+
+                    // 如果已经确认 (disabled) 则忽略
+                    if (this.classList.contains('disabled-opt')) return;
+
+                    if (type === '多选') {
+                        // 多选: 切换选中状态
+                        this.classList.toggle('selected-opt');
+                        // 更新多选计数
+                        const selected = optionsWrapper.querySelectorAll('.option-item.selected-opt');
+                        const hint = card.querySelector('.multi-hint');
+                        if (hint) {
+                            const letters = Array.from(selected).map(opt => getOptionLetter(opt.dataset.optText || opt.dataset.optValue));
+                            hint.textContent = `已选 ${selected.length} 项: ${letters.join(', ')}`;
+                        }
+                        // 更新确认按钮提示
+                        const confirmHint = card.querySelector('.confirm-hint');
+                        if (confirmHint) {
+                            const count = optionsWrapper.querySelectorAll('.option-item.selected-opt').length;
+                            confirmHint.textContent = count > 0 ? `已选 ${count} 项，点击确认` : '请选择所有正确选项';
+                        }
+                        // 启用确认按钮
+                        const confirmBtn = card.querySelector('.confirm-btn');
+                        if (confirmBtn) confirmBtn.disabled = false;
+                    } else {
+                        // 单选 / 判断: 互斥
+                        const siblings = this.closest('.options').querySelectorAll('.option-item');
+                        siblings.forEach(s => s.classList.remove('selected-opt'));
+                        this.classList.add('selected-opt');
+
+                        const hint = card.querySelector('.confirm-hint');
+                        if (hint) hint.textContent = `已选: ${this.dataset.optText || this.dataset.optValue}`;
+                        const confirmBtn = card.querySelector('.confirm-btn');
+                        if (confirmBtn) confirmBtn.disabled = false;
+                    }
+                });
+            });
+
+            // ---- 确认按钮 ----
+            container.querySelectorAll('.confirm-btn').forEach(btn => {
+                btn.addEventListener('click', function (e) {
+                    const card = this.closest('.question-card');
+                    const idx = card.dataset.index;
+                    const optionsWrapper = card.querySelector('.options');
+                    if (!optionsWrapper) return;
+
+                    const type = optionsWrapper.dataset.questionType || '';
+                    const answer = optionsWrapper.dataset.questionAnswer || '';
+
+                    // 获取选中的选项
+                    const selected = optionsWrapper.querySelectorAll('.option-item.selected-opt');
+                    if (selected.length === 0) {
+                        const hint = card.querySelector('.confirm-hint');
+                        if (hint) hint.textContent = type === '多选' ? '⚠️ 请至少选择一个选项' : '⚠️ 请先选择一个选项';
+                        return;
+                    }
+
+                    // 如果已经判断过，不再重复
+                    if (this.disabled) return;
+
+                    let isCorrect = false;
+                    let selectedLetters = [];
+
+                    if (type === '多选') {
+                        // 多选: 完全匹配
+                        selected.forEach(opt => {
+                            const letter = getOptionLetter(opt.dataset.optText || opt.dataset.optValue);
+                            selectedLetters.push(letter);
+                        });
+                        isCorrect = isMultiChoiceCorrect(selectedLetters, answer);
+                    } else {
+                        // 单选 / 判断: 单选项匹配
+                        const optText = selected[0].dataset.optText || selected[0].dataset.optValue || '';
+                        const letter = getOptionLetter(optText);
+                        const normAnswer = normalizeAnswer(answer);
+                        // 对于判断 "正确"/"错误" 直接比较
+                        if (optText === '正确' || optText === '错误') {
+                            isCorrect = optText === answer;
+                        } else {
+                            isCorrect = normAnswer.includes(letter);
+                        }
+                    }
+
+                    // 禁用所有选项
+                    const allOpts = optionsWrapper.querySelectorAll('.option-item');
+                    allOpts.forEach(o => o.classList.add('disabled-opt'));
+
+                    // 移除选中高亮 (保留后续样式)
+                    allOpts.forEach(o => o.classList.remove('selected-opt'));
+
+                    // 标记正确/错误
+                    if (isCorrect) {
+                        // 所有选中的标记为正确
+                        selected.forEach(o => o.classList.add('correct'));
+                    } else {
+                        // 选中的标记为错误
+                        selected.forEach(o => o.classList.add('wrong'));
+                        // 同时高亮所有正确答案 (reveal-correct)
+                        allOpts.forEach(o => {
+                            const txt = o.dataset.optText || o.dataset.optValue || '';
+                            if (type === '多选') {
+                                if (isOptionInAnswer(txt, answer)) {
+                                    o.classList.add('reveal-correct');
+                                }
+                            } else {
+                                if (txt === '正确' || txt === '错误') {
+                                    if (txt === answer) o.classList.add('reveal-correct');
+                                } else {
+                                    if (isOptionInAnswer(txt, answer)) o.classList.add('reveal-correct');
+                                }
+                            }
+                        });
+                    }
+
+                    // 显示反馈
+                    const fb = card.querySelector('.feedback-area');
+                    if (fb) {
+                        fb.classList.remove('hidden');
+                        const resultSpan = fb.querySelector('.fb-result');
+                        if (isCorrect) {
+                            resultSpan.textContent = '✅ 回答正确！';
+                            resultSpan.className = 'fb-result correct-text';
+                        } else {
+                            resultSpan.textContent = '❌ 回答错误';
+                            resultSpan.className = 'fb-result wrong-text';
+                        }
+                    }
+
+                    // 禁用确认按钮
+                    this.disabled = true;
+                    const hint = card.querySelector('.confirm-hint');
+                    if (hint) hint.textContent = isCorrect ? '✅ 完全正确！' : '❌ 错误，查看正确答案';
+
+                    // 更新多选提示
+                    const multiHint = card.querySelector('.multi-hint');
+                    if (multiHint) {
+                        if (isCorrect) {
+                            multiHint.textContent = '✅ 全部选对！';
+                        } else {
+                            multiHint.textContent = '❌ 答案不完全匹配';
+                        }
+                    }
+                });
+            });
+        }
+
+        // 简答展开/收起
+        window.toggleEssay = function (idx) {
+            const el = document.getElementById(`essay-${idx}`);
+            if (el) {
+                el.classList.toggle('hidden');
+            }
+        };
+
+        // 筛选
+        document.getElementById('filterBar').addEventListener('click', function (e) {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            const type = btn.dataset.type;
+            if (!type) return;
+
+            document.querySelectorAll('#filterBar button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = type;
+            renderQuestions(currentFilter);
+        });
+
+        // 初始渲染
+        renderQuestions('all');
+    </script>
+</body>
+
+</html>
